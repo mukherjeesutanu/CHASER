@@ -142,9 +142,9 @@ def main():
     ax.axis("off")
 
     cards = [
-        (0.015, 0.055, 0.335, 0.89, "#f8fafc", "#cbd5e1"),
-        (0.395, 0.055, 0.252, 0.89, "#f8fafc", "#cbd5e1"),
-        (0.692, 0.055, 0.293, 0.89, "#f8fafc", "#cbd5e1"),
+        (0.014, 0.055, 0.328, 0.89, "#f8fafc", "#cbd5e1"),
+        (0.396, 0.055, 0.246, 0.89, "#f8fafc", "#cbd5e1"),
+        (0.696, 0.055, 0.290, 0.89, "#f8fafc", "#cbd5e1"),
     ]
     for x0, y0, w, h, fc, ec in cards:
         box = FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.006,rounding_size=0.02",
@@ -185,8 +185,8 @@ def main():
     ax.add_patch(w_box)
 
     # ---------------- ARROW 1 ----------------
-    arr1 = FancyArrowPatch((0.355, 0.50), (0.391, 0.50), arrowstyle="-|>,head_length=4.0,head_width=2.8",
-                           linewidth=1.6, color="#0f172a", zorder=6)
+    arr1 = FancyArrowPatch((0.351, 0.50), (0.391, 0.50), arrowstyle="-|>,head_length=3.0,head_width=2.1",
+                           linewidth=1.5, color="#0f172a", zorder=6)
     ax.add_patch(arr1)
 
     # ---------------- PANEL 2: TEXT-FREE NEURAL NETWORK + SPARKLINE ----------------
@@ -236,8 +236,8 @@ def main():
         sp_ax.spines[sp].set_linewidth(0.5)
 
     # ---------------- ARROW 2 ----------------
-    arr2 = FancyArrowPatch((0.651, 0.50), (0.688, 0.50), arrowstyle="-|>,head_length=4.0,head_width=2.8",
-                           linewidth=1.6, color="#0f172a", zorder=6)
+    arr2 = FancyArrowPatch((0.651, 0.50), (0.691, 0.50), arrowstyle="-|>,head_length=3.0,head_width=2.1",
+                           linewidth=1.5, color="#0f172a", zorder=6)
     ax.add_patch(arr2)
 
     # ---------------- PANEL 3: REAL PYMOL 3D MEMBRANE PROTEIN + RED SPHERES ----------------
