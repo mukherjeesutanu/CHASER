@@ -114,5 +114,5 @@ No SERT winner is bolded because the 17 crystallographic positives collapse to o
 - **Revision Pipeline Scripts:**
   - `src/rev_local_suite.py` (35-feat `3D_Struct_Env_RF`, NanoShaper baseline, 4-covariate partial Spearman, `ZS_Emb_SterolContrast` 8M/150M, equalized 150M Top-2/12ep, all-probe permutations)
   - `src/rev_bootstrap_10k.py` (`10,000`-resample protein-cluster bootstrap + Holm-Bonferroni paired tests)
+  - `src/16_cholbindnet_head2head.py` (direct 750-checkpoint CholBindNet head-to-head benchmark)
   - `src/generate_si_tables_revised.py` & `src/12_make_figures.py`
-- **Manuscript & SI:** `manuscript/MANUSCRIPT_JCIM.pdf`, `manuscript/SUPPORTING_INFORMATION.pdf`, `manuscript/COVER_LETTER.pdf`.

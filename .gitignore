@@ -14,7 +14,9 @@ data/sert/*
 outputs/embeddings/
 models/
 
-# LaTeX build artifacts (keep .tex, .bib, figures/, and final .pdf deliverables)
+# Local manuscript files (kept out of public GitHub repository)
+manuscript/
+# LaTeX build artifacts
 manuscript/*.aux
 manuscript/*.bbl
 manuscript/*.blg
