@@ -1,0 +1,25 @@
+# Python & bytecode caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Raw PDB/structure downloads and large regenerable embedding caches
+data/
+outputs/embeddings/
+
+# LaTeX build artifacts (keep .tex, .bib, figures/, and final .pdf deliverables)
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/acs-*.bib
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~

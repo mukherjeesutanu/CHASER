@@ -1,0 +1,222 @@
+{
+  "esm2_8m": {
+    "control3b": {
+      "n_nongpcr_all": 23,
+      "n_nongpcr_strict": 19,
+      "nongpcr_23": {
+        "zeroshot_auc": 0.7213,
+        "gpcr_only_ood_auc": 0.6761,
+        "nongpcr_cv_auc": 0.7366,
+        "combined_cv_auc": 0.6874,
+        "combined_cv_pr": 0.0967
+      },
+      "nongpcr_19_strict": {
+        "zeroshot_auc": 0.7146,
+        "gpcr_only_ood_auc": 0.695,
+        "nongpcr_cv_auc": 0.7421,
+        "combined_cv_auc": 0.6979,
+        "combined_cv_pr": 0.0896
+      },
+      "sert_7lia_ood": {
+        "gpcr_only_auc": 0.7572,
+        "gpcr_only_pr": 0.0881,
+        "gpcr_only_chol1": 0.8256,
+        "gpcr_only_chol3": 0.6154,
+        "combined_multifold_auc": 0.882,
+        "combined_multifold_pr": 0.1715,
+        "combined_chol1_auc": 0.8974,
+        "combined_chol3_auc": 0.8633,
+        "combined_noddat_auc": 0.8242,
+        "combined_noddat_chol1": 0.8216,
+        "combined_noddat_chol3": 0.8539,
+        "sert_wt_full_auc": 0.915
+      }
+    }
+  },
+  "esm2_150m": {
+    "control3b": {
+      "n_nongpcr_all": 23,
+      "n_nongpcr_strict": 19,
+      "nongpcr_23": {
+        "zeroshot_auc": 0.7145,
+        "gpcr_only_ood_auc": 0.7313,
+        "nongpcr_cv_auc": 0.7668,
+        "combined_cv_auc": 0.7597,
+        "combined_cv_pr": 0.1158
+      },
+      "nongpcr_19_strict": {
+        "zeroshot_auc": 0.7037,
+        "gpcr_only_ood_auc": 0.7436,
+        "nongpcr_cv_auc": 0.765,
+        "combined_cv_auc": 0.7711,
+        "combined_cv_pr": 0.1138
+      },
+      "sert_7lia_ood": {
+        "gpcr_only_auc": 0.6981,
+        "gpcr_only_pr": 0.0635,
+        "gpcr_only_chol1": 0.7385,
+        "gpcr_only_chol3": 0.6775,
+        "combined_multifold_auc": 0.7581,
+        "combined_multifold_pr": 0.0705,
+        "combined_chol1_auc": 0.7652,
+        "combined_chol3_auc": 0.7742,
+        "combined_noddat_auc": 0.7363,
+        "combined_noddat_chol1": 0.7373,
+        "combined_noddat_chol3": 0.7697,
+        "sert_wt_full_auc": 0.8002
+      }
+    }
+  },
+  "esm2_650m": {
+    "perm_controls": {
+      "LogReg": {
+        "roc_auc": 0.5202,
+        "pr_auc": 0.0799
+      },
+      "RandomForest": {
+        "roc_auc": 0.4597,
+        "pr_auc": 0.0634
+      },
+      "MLP": {
+        "roc_auc": 0.4922,
+        "pr_auc": 0.0703
+      }
+    },
+    "attention_matched": {
+      "CB1_7FEE_CHAMP": {
+        "n_hs": 22,
+        "n_hs_tm": 22,
+        "n_pairs_sep8": 211,
+        "fold_vs_global_bg": 1.059,
+        "fold_vs_tm_matched": 1.022,
+        "p_matched_mean": 0.4046,
+        "max_fold_vs_tm_matched": 1.04,
+        "p_matched_max": 0.3666,
+        "best_head": "L30H10",
+        "best_head_fold_vs_global": 3.13,
+        "p_fwer_best_head": 0.3377
+      },
+      "SERT_7LIA_CHOL": {
+        "n_hs": 17,
+        "n_hs_tm": 15,
+        "n_pairs_sep8": 111,
+        "fold_vs_global_bg": 0.989,
+        "fold_vs_tm_matched": 0.943,
+        "p_matched_mean": 0.5634,
+        "max_fold_vs_tm_matched": 1.717,
+        "p_matched_max": 0.008,
+        "best_head": "L32H13",
+        "best_head_fold_vs_global": 10.632,
+        "p_fwer_best_head": 0.011
+      }
+    },
+    "control3b": {
+      "n_nongpcr_all": 23,
+      "n_nongpcr_strict": 19,
+      "nongpcr_23": {
+        "zeroshot_auc": 0.7123,
+        "gpcr_only_ood_auc": 0.6946,
+        "nongpcr_cv_auc": 0.7457,
+        "combined_cv_auc": 0.7468,
+        "combined_cv_pr": 0.1158
+      },
+      "nongpcr_19_strict": {
+        "zeroshot_auc": 0.7047,
+        "gpcr_only_ood_auc": 0.7204,
+        "nongpcr_cv_auc": 0.7601,
+        "combined_cv_auc": 0.7628,
+        "combined_cv_pr": 0.1229
+      },
+      "sert_7lia_ood": {
+        "gpcr_only_auc": 0.762,
+        "gpcr_only_pr": 0.1059,
+        "gpcr_only_chol1": 0.8621,
+        "gpcr_only_chol3": 0.6772,
+        "combined_multifold_auc": 0.8351,
+        "combined_multifold_pr": 0.1715,
+        "combined_chol1_auc": 0.897,
+        "combined_chol3_auc": 0.7846,
+        "combined_noddat_auc": 0.8133,
+        "combined_noddat_chol1": 0.8741,
+        "combined_noddat_chol3": 0.7745,
+        "sert_wt_full_auc": 0.8615
+      }
+    }
+  },
+  "prott5_xl": {
+    "perm_controls": {
+      "LogReg": {
+        "roc_auc": 0.4888,
+        "pr_auc": 0.0681
+      },
+      "RandomForest": {
+        "roc_auc": 0.5237,
+        "pr_auc": 0.0845
+      },
+      "MLP": {
+        "roc_auc": 0.5305,
+        "pr_auc": 0.0778
+      }
+    },
+    "attention_matched": {
+      "CB1_7FEE_CHAMP": {
+        "n_hs": 22,
+        "n_hs_tm": 22,
+        "n_pairs_sep8": 211,
+        "fold_vs_global_bg": 1.019,
+        "fold_vs_tm_matched": 0.99,
+        "p_matched_mean": 0.4875,
+        "max_fold_vs_tm_matched": 0.953,
+        "p_matched_max": 0.5485,
+        "best_head": "L22H11",
+        "best_head_fold_vs_global": 4.008,
+        "p_fwer_best_head": 0.1089
+      },
+      "SERT_7LIA_CHOL": {
+        "n_hs": 17,
+        "n_hs_tm": 15,
+        "n_pairs_sep8": 111,
+        "fold_vs_global_bg": 0.849,
+        "fold_vs_tm_matched": 0.84,
+        "p_matched_mean": 0.9091,
+        "max_fold_vs_tm_matched": 1.493,
+        "p_matched_max": 0.03,
+        "best_head": "L21H27",
+        "best_head_fold_vs_global": 11.927,
+        "p_fwer_best_head": 0.023
+      }
+    },
+    "control3b": {
+      "n_nongpcr_all": 23,
+      "n_nongpcr_strict": 19,
+      "nongpcr_23": {
+        "zeroshot_auc": 0.7148,
+        "gpcr_only_ood_auc": 0.7169,
+        "nongpcr_cv_auc": 0.7529,
+        "combined_cv_auc": 0.7469,
+        "combined_cv_pr": 0.1229
+      },
+      "nongpcr_19_strict": {
+        "zeroshot_auc": 0.7173,
+        "gpcr_only_ood_auc": 0.725,
+        "nongpcr_cv_auc": 0.7636,
+        "combined_cv_auc": 0.7479,
+        "combined_cv_pr": 0.1148
+      },
+      "sert_7lia_ood": {
+        "gpcr_only_auc": 0.7794,
+        "gpcr_only_pr": 0.0881,
+        "gpcr_only_chol1": 0.8184,
+        "gpcr_only_chol3": 0.7356,
+        "combined_multifold_auc": 0.8181,
+        "combined_multifold_pr": 0.0964,
+        "combined_chol1_auc": 0.8345,
+        "combined_chol3_auc": 0.812,
+        "combined_noddat_auc": 0.7942,
+        "combined_noddat_chol1": 0.7994,
+        "combined_noddat_chol3": 0.809,
+        "sert_wt_full_auc": 0.8466
+      }
+    }
+  }
+}

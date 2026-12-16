@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\sloppy
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, urlcolor=blue!60!black, linkcolor=blue!60!black}
+
+\begin{document}
+
+\noindent
+\textbf{Prof. Suman Chakrabarty} \\
+Department of Chemical and Biological Sciences \\
+S. N. Bose National Centre for Basic Sciences \\
+Block JD, Sector III, Salt Lake, Kolkata 700106, India \\
+E-mail: \href{mailto:sumanc@bose.res.in}{sumanc@bose.res.in}
+
+\vspace{1em}
+\noindent
+December 15, 2026
+
+\vspace{1em}
+\noindent
+\textbf{Prof. Kenneth M. Merz, Jr.} \\
+Editor-in-Chief \\
+\textit{Journal of Chemical Information and Modeling} \\
+Michigan State University, East Lansing, Michigan, USA
+
+\vspace{1em}
+\noindent
+\textbf{Subject:} Submission of Manuscript ``Sequence-Only Prediction of Cholesterol-Binding Hotspots Using Protein Language Models Surpasses 3D Surface Geometry Baselines'' for consideration as an Article in \textit{Journal of Chemical Information and Modeling}
+
+\vspace{1em}
+\noindent
+Dear Prof. Merz,
+
+We are pleased to submit our manuscript entitled \textbf{``Sequence-Only Prediction of Cholesterol-Binding Hotspots Using Protein Language Models Surpasses 3D Surface Geometry Baselines''} by Sutanu Mukhopadhyay and Suman Chakrabarty for consideration for publication as a full Article in \textit{Journal of Chemical Information and Modeling}.
+
+Two recent studies in \textit{JCIM} motivated this investigation: (1) Sotillo-N\'u\~nez et al.\ (\textit{J. Chem. Inf. Model.} 2026, 66, 12667--12681), who introduced the coarse-grained MD-based Cholesterol Hot Spot Automated Mapping Protocol (CHAMP) and \textit{GPCRCholesterolAtlas}, and (2) Sargsyan (\textit{J. Chem. Inf. Model.} 2026, 66, 3363--3367), who demonstrated that protein language model (pLM) embeddings and attention heads encode binding-site chemistry directly from sequence. Predicting membrane cholesterol hotspots directly from primary amino acid sequence is substantially harder than short-range metal coordination because canonical linear patterns (\textit{CRAC}/\textit{CARC}) perform near-randomly ($\text{ROC-AUC} = 0.4676$) and lipid-facing sterol grooves lack conserved catalytic triads.
+
+We present a comprehensive six-model evaluation---spanning ESM-2 (8M, 150M, 650M), ProtT5-XL, Ankh-Large, and EvolutionaryScale's 6B-parameter ESMC-6B---paired with rigorous structural, statistical, and out-of-distribution (OOD) controls:
+\begin{enumerate}
+  \item \textbf{Uniform zero-shot baseline and equalized architectural comparison:} Under an \textit{a priori} uniform zero-shot contrast score (\texttt{ZS\_Emb\_SterolContrast}), pretrained pLMs capture membrane sterol propensity ($\text{ROC-AUC} = 0.8001$, $\text{PR-AUC} = 0.2378$ for ProtT5-XL; $0.8042$ for ESM-2 8M) over sliding-window hydropathy ($0.7079$). Under an equalized top-2-block, 12-epoch adaptation protocol and 5-fold Superfamily-Out CV ($\le 39.9\%$ cross-fold identity), Ankh-Large achieves $\text{ROC-AUC} = 0.9124$ [95\% CI: $0.9043, 0.9204$] and $\text{PR-AUC} = 0.4810$, outperforming 6B MLM-only ESMC-6B ($0.8995$, $p_{\mathrm{Holm}} < 0.001$ over $10,000$ protein-cluster bootstrap resamples).
+  \item \textbf{Surpassing context-aware 3D structural baselines inside the lipid-facing TM zone:} On the strict lipid-facing transmembrane subset ($\text{LF-TM}$, containing $65.5\%$ of all GPCR hotspots), sequence-only Ankh-Large achieves $\text{ROC-AUC} = 0.7949$ ($\text{PR-AUC} = 0.4874$), significantly beating both our original 25-feature 3D random forest ($0.7229$, $p_{\mathrm{Holm}} < 0.001$) and an upgraded 35-feature context-aware \texttt{3D\_Struct\_Env\_RF} incorporating 8--12\,\AA\ packing density, half-sphere exposure, and hydrophobic/aromatic patch features ($\text{ROC-AUC} = 0.7525$, $\text{PR-AUC} = 0.4244$, $p_{\mathrm{Holm}} < 0.001$).
+  \item \textbf{Quantitative agreement with CHAMP MD kinetics and pockets on held-out CB1 (\texttt{7FEE}):} Under strict Leave-Cannabinoid-Out evaluation, sequence-only predictions reproduce CHAMP kinetic contact persistence ($\rho = 0.7096$), remain strongly predictive under simultaneous four-covariate partial Spearman correlation controlling for 3D rSASA, bilayer depth, window hydropathy, and residue hydropathy ($\rho_{\mathrm{partial}} = +0.4666$, $p = 4.36\times 10^{-17}$, whereas \texttt{3D\_Struct\_Env\_RF} drops to $p = 0.0651$ and MD-free NanoShaper cavity geometry points obtain only $0.6492$ ROC-AUC), and rank CHAMP's NanoShaper pockets ($\rho_{\mathrm{pocket}} = 0.8214$).
+  \item \textbf{Wild-type immunity, complex-grouped cross-topology transfer, and exploratory attention:} Full-sequence WT GPCR accuracy spans $0.9043$--$0.9275$ across 35 deduplicated receptors ($0.8798$--$0.9065$ mapped domain), generalizes across a PDB-complex-grouped panel of 19 strictly non-GPCR multi-pass TM proteins ($\text{ROC-AUC} = 0.7781$, ESMC-6B), and resolves \texttt{CHOL1}/\texttt{CHOL3} sterol grooves in a qualitative two-site OOD case study on human SERT (\texttt{7LIA}/\texttt{5I6X}, including an ablation excluding $50.6\%$-ID \textit{Drosophila} DAT), with late-layer specialized attention heads surviving TM-matched node permutation and head-FWER multiplicity correction on SERT ($p_{\mathrm{FWER}} < 0.001$ in Ankh-Large).
+\end{enumerate}
+
+All datasets, reproducible Python scripts, dependency specifications (\texttt{requirements.txt}), MIT license, Supporting Information tables, and publication figures are provided. This manuscript represents original work not published or under consideration elsewhere, and all authors have approved its submission. No conflicts of interest exist between the authors and the suggested reviewers below.
+
+\subsection*{Suggested Reviewers}
+\begin{enumerate}
+  \item \textbf{Prof. Giovanni Bottegoni} \\
+  Department of Biomolecular Sciences, University of Urbino Carlo Bo, Urbino, Italy \\
+  E-mail: \href{mailto:giovanni.bottegoni@uniurb.it}{giovanni.bottegoni@uniurb.it} \\
+  \textit{Expertise:} Senior author of CHAMP (\textit{J. Chem. Inf. Model.} 2026) and \textit{GPCRCholesterolAtlas}; computational GPCR--cholesterol mapping.
+  \item \textbf{Prof. Phillip J. Stansfeld} \\
+  School of Life Sciences and Department of Chemistry, University of Warwick, Coventry, UK \\
+  E-mail: \href{mailto:Phillip.Stansfeld@warwick.ac.uk}{Phillip.Stansfeld@warwick.ac.uk} \\
+  \textit{Expertise:} Lead developer of \textit{MemProtMD} and automated coarse-grained membrane protein--lipid simulation analysis.
+  \item \textbf{Dr. Jana Selent} \\
+  Hospital del Mar Research Institute (IMIM) and Universitat Pompeu Fabra, Barcelona, Spain \\
+  E-mail: \href{mailto:jana.selent@upf.edu}{jana.selent@upf.edu} \\
+  \textit{Expertise:} Leader of \textit{GPCRmd}; GPCR conformational dynamics and allosteric cholesterol modulation.
+  \item \textbf{Prof. David Hoksza} \\
+  Faculty of Mathematics and Physics, Charles University, Prague, Czech Republic \\
+  E-mail: \href{mailto:david.hoksza@matfyz.cuni.cz}{david.hoksza@matfyz.cuni.cz} \\
+  \textit{Expertise:} Sequence- vs.\ structure-based protein--ligand binding residue prediction using ESM-2 and ProtT5 embeddings.
+  \item \textbf{Prof. Mark S. P. Sansom} \\
+  Department of Biochemistry, University of Oxford, Oxford, UK \\
+  E-mail: \href{mailto:mark.sansom@bioch.ox.ac.uk}{mark.sansom@bioch.ox.ac.uk} \\
+  \textit{Expertise:} Coarse-grained molecular dynamics of membrane protein--cholesterol interactions.
+\end{enumerate}
+
+Thank you for considering our manuscript.
+
+\vspace{1.5em}
+\noindent
+Sincerely,
+
+\vspace{1em}
+\noindent
+\textbf{Suman Chakrabarty} (Corresponding Author) \\
+On behalf of Sutanu Mukhopadhyay and Suman Chakrabarty
+
+\end{document}

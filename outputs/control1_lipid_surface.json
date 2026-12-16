@@ -1,0 +1,171 @@
+{
+  "atlas_55": {
+    "3D_Bilayer_SASA_Heuristic": {
+      "all_auc": 0.7779,
+      "all_pr": 0.1881,
+      "lftm_auc": 0.5827,
+      "lftm_pr": 0.221,
+      "lftm_strict_auc": 0.5547,
+      "lftm_strict_pr": 0.2237
+    },
+    "3D_Struct_LogReg (CV)": {
+      "all_auc": 0.8478,
+      "all_pr": 0.2625,
+      "lftm_auc": 0.6898,
+      "lftm_pr": 0.2986,
+      "lftm_strict_auc": 0.6644,
+      "lftm_strict_pr": 0.2946
+    },
+    "3D_Struct_RF (CV)": {
+      "all_auc": 0.8744,
+      "all_pr": 0.3614,
+      "lftm_auc": 0.7229,
+      "lftm_pr": 0.3702,
+      "lftm_strict_auc": 0.7098,
+      "lftm_strict_pr": 0.3676
+    },
+    "Seq_KyteDoolittle_TM19": {
+      "all_auc": 0.7079,
+      "all_pr": 0.1301,
+      "lftm_auc": 0.5806,
+      "lftm_pr": 0.2268,
+      "lftm_strict_auc": 0.5657,
+      "lftm_strict_pr": 0.2366
+    },
+    "ZeroShot_ESM2_8M": {
+      "all_auc": 0.7576,
+      "all_pr": 0.156,
+      "lftm_auc": 0.6582,
+      "lftm_pr": 0.302,
+      "lftm_strict_auc": 0.6396,
+      "lftm_strict_pr": 0.309
+    },
+    "FT_ESM2_8M (seq-only)": {
+      "all_auc": 0.8873,
+      "all_pr": 0.4067,
+      "lftm_auc": 0.7493,
+      "lftm_pr": 0.4233,
+      "lftm_strict_auc": 0.726,
+      "lftm_strict_pr": 0.4224
+    },
+    "FT_ESM2_150M (seq-only)": {
+      "all_auc": 0.9071,
+      "all_pr": 0.4585,
+      "lftm_auc": 0.7803,
+      "lftm_pr": 0.4704,
+      "lftm_strict_auc": 0.7618,
+      "lftm_strict_pr": 0.4646
+    },
+    "FT_ESM2_650M (seq-only)": {
+      "all_auc": 0.8958,
+      "all_pr": 0.4299,
+      "lftm_auc": 0.7691,
+      "lftm_pr": 0.45,
+      "lftm_strict_auc": 0.752,
+      "lftm_strict_pr": 0.4442
+    },
+    "FT_ProtT5_XL (seq-only)": {
+      "all_auc": 0.9075,
+      "all_pr": 0.4719,
+      "lftm_auc": 0.7902,
+      "lftm_pr": 0.4806,
+      "lftm_strict_auc": 0.7708,
+      "lftm_strict_pr": 0.4741
+    },
+    "FT_Ankh_Large (seq-only)": {
+      "all_auc": 0.9124,
+      "all_pr": 0.481,
+      "lftm_auc": 0.7949,
+      "lftm_pr": 0.4874,
+      "lftm_strict_auc": 0.7778,
+      "lftm_strict_pr": 0.4774
+    }
+  },
+  "cb1_7fee": {
+    "3D_Bilayer_SASA_Heuristic": {
+      "all_auc": 0.8528,
+      "chol_contact_auc": 0.79,
+      "chol_contact_pr": 0.3219,
+      "lftm_auc": 0.6537,
+      "raw_spearman_ps": 0.5895,
+      "partial_spearman_ps_given_3d": 0.2379,
+      "partial_p": 4.25e-05
+    },
+    "3D_Struct_RF (Leave-Cann)": {
+      "all_auc": 0.868,
+      "chol_contact_auc": 0.8039,
+      "chol_contact_pr": 0.3963,
+      "lftm_auc": 0.6088,
+      "raw_spearman_ps": 0.5863,
+      "partial_spearman_ps_given_3d": 0.112,
+      "partial_p": 0.0568
+    },
+    "ZeroShot_ESM2_8M": {
+      "all_auc": 0.7359,
+      "chol_contact_auc": 0.6824,
+      "chol_contact_pr": 0.2216,
+      "lftm_auc": 0.5312,
+      "raw_spearman_ps": 0.4122,
+      "partial_spearman_ps_given_3d": 0.096,
+      "partial_p": 0.103
+    },
+    "FT_ESM2_150M (seq-only)": {
+      "all_auc": 0.8894,
+      "chol_contact_auc": 0.8278,
+      "chol_contact_pr": 0.4869,
+      "lftm_auc": 0.6913,
+      "raw_spearman_ps": 0.6726,
+      "partial_spearman_ps_given_3d": 0.3828,
+      "partial_p": 1.48e-11
+    },
+    "FT_ESM2_650M (seq-only)": {
+      "all_auc": 0.9182,
+      "chol_contact_auc": 0.8713,
+      "chol_contact_pr": 0.457,
+      "lftm_auc": 0.7463,
+      "raw_spearman_ps": 0.6742,
+      "partial_spearman_ps_given_3d": 0.331,
+      "partial_p": 7.69e-09
+    },
+    "FT_ProtT5_XL (seq-only)": {
+      "all_auc": 0.8947,
+      "chol_contact_auc": 0.8357,
+      "chol_contact_pr": 0.4963,
+      "lftm_auc": 0.6887,
+      "raw_spearman_ps": 0.6886,
+      "partial_spearman_ps_given_3d": 0.3879,
+      "partial_p": 7.56e-12
+    },
+    "FT_Ankh_Large (seq-only)": {
+      "all_auc": 0.9043,
+      "chol_contact_auc": 0.851,
+      "chol_contact_pr": 0.4921,
+      "lftm_auc": 0.7038,
+      "raw_spearman_ps": 0.7096,
+      "partial_spearman_ps_given_3d": 0.4535,
+      "partial_p": 4.07e-16
+    }
+  },
+  "sert_7lia": {
+    "3D_SASA_x_TM": {
+      "all_auc": 0.6597,
+      "surf_tm_auc": 0.2935,
+      "surf_tm_pr": 0.0493
+    },
+    "FT_ESM2_150M": {
+      "all_auc": 0.7064,
+      "surf_tm_auc": 0.513,
+      "surf_tm_pr": 0.0579
+    },
+    "FT_ProtT5_XL": {
+      "all_auc": 0.7727,
+      "surf_tm_auc": 0.5217,
+      "surf_tm_pr": 0.0709
+    },
+    "FT_Ankh_Large": {
+      "all_auc": 0.788,
+      "surf_tm_auc": 0.5565,
+      "surf_tm_pr": 0.1346
+    }
+  }
+}

@@ -1,0 +1,47 @@
+\documentclass[journal=jcisd8,manuscript=suppinfo]{achemso}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\author{Sutanu Mukhopadhyay}
+\author{Suman Chakrabarty}
+\email{sumanc@bose.res.in}
+\affiliation[S. N. Bose Centre]{Department of Chemical and Biological Sciences, S. N. Bose National Centre for Basic Sciences, Block JD, Sector III, Salt Lake, Kolkata 700106, India}
+
+\title{Supporting Information: Sequence-Only Prediction of Cholesterol-Binding Hotspots Using Protein Language Models Surpasses 3D Surface Geometry Baselines}
+
+\begin{document}
+
+\setlength{\tabcolsep}{4pt}
+
+\section*{Supporting Tables Overview}
+This Supporting Information provides complete dataset inventories, extended multi-model benchmark evaluations, residue-level CB1 (\texttt{7FEE}) and SERT (\texttt{7LIA}/\texttt{5I6X}) comparisons against CHAMP, statistical bootstrap/multi-seed validation tables, and TM-matched attention permutation statistics:
+\begin{itemize}
+  \item \textbf{Table S1:} All 55 Class~A GPCR simulation structures from \textit{GPCRCholesterolAtlas} mapped to 35 unique full-length wild-type UniProt accessions and partitioned into five Superfamily-Out folds ($\le 39.9\%$ identity under $\text{matches}/\max(L_1,L_2)$; $\le 42.4\%$ under $\text{matches}/\min(L_1,L_2)$).
+  \item \textbf{Table S2:} Curated cross-topology validation panel of 23 non-Class-A cholesterol-bound multi-pass transmembrane proteins ($\ge 3$ TM helices, $<40\%$ sequence identity, $5.0\,\text{\AA}$ CLR contact cutoff), comprising 19 strictly non-GPCR proteins and 4 non-Class-A GPCR controls (Smoothened, Frizzled-4, CRHR1, GABA-B R1), partitioned into 5 PDB-complex-grouped folds (\texttt{cg\_fold}).
+  \item \textbf{Table S3A:} Complete zero-shot pLM evaluation across all tested formulations, providing full transparency around Table~1's \textit{a priori} selection of \texttt{ZS\_Emb\_SterolContrast}.
+  \item \textbf{Table S3B:} Complete frozen-probe benchmarks (\texttt{LogReg}, \texttt{RandomForest}, and \textit{a priori} Table~1 probe \texttt{MLP}) alongside shuffled-label permutation controls across all three classifiers and all six pLMs.
+  \item \textbf{Table S4:} Residue-by-residue rankings across all 22 CHAMP kinetic outliers in human CB1 (\texttt{7FEE}).
+  \item \textbf{Table S5:} CHAMP NanoShaper pocket comparison in CB1 (\texttt{7FEE}) across 7 mapped surface cavities.
+  \item \textbf{Table S6:} Sequence-only OOD per-residue rankings across all 17 crystallographic \texttt{CHOL1}/\texttt{CHOL3} contact residues in human SERT (\texttt{7LIA}/\texttt{7MGW}/\texttt{5I6X}).
+  \item \textbf{Table S7:} Control~\#2A paired protein-level bootstrap hypothesis tests ($n = 10,000$ resamples with Holm--Bonferroni multiplicity adjustment) and Control~\#2B three-seed training stability (seeds 42, 101, 202).
+  \item \textbf{Table S8:} Exploratory long-range ($|i-j| \ge 8$) hotspot--hotspot attention analysis using $1,000$ TM-matched non-hotspot residue subset permutations and FWER max-statistic correction across all heads in the top six layers.
+\end{itemize}
+
+\input{si_tables_generated.tex}
+
+\end{document}

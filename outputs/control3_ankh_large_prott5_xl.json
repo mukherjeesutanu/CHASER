@@ -1,0 +1,88 @@
+{
+  "ankh_large": {
+    "control3a_gpcr_uniprot_wt": {
+      "n_unique_gpcrs": 35,
+      "zs_mapped_auc": 0.7922,
+      "ft_all_wt_auc": 0.9242,
+      "ft_all_wt_pr": 0.4695,
+      "ft_mapped_auc": 0.9042,
+      "ft_mapped_pr": 0.4725,
+      "cb1_wt_champ22_auc": 0.9026,
+      "cb1_wt_champ22_pr": 0.4286
+    },
+    "control3b_nongpcr_and_sert": {
+      "n_nongpcr_all": 23,
+      "n_nongpcr_strict": 20,
+      "nongpcr_23": {
+        "zeroshot_auc": 0.7253,
+        "zeroshot_pr": 0.1045,
+        "gpcr_only_ood_auc": 0.7059,
+        "gpcr_only_ood_pr": 0.1293,
+        "nongpcr_cv_auc": 0.7679,
+        "nongpcr_cv_pr": 0.1213,
+        "combined_cv_auc": 0.7632,
+        "combined_cv_pr": 0.1405
+      },
+      "nongpcr_20_strict": {
+        "zeroshot_auc": 0.7257,
+        "gpcr_only_ood_auc": 0.7246,
+        "nongpcr_cv_auc": 0.7607,
+        "combined_cv_auc": 0.7647,
+        "combined_cv_pr": 0.1443
+      },
+      "sert_7lia_ood": {
+        "gpcr_only_auc": 0.7854,
+        "gpcr_only_pr": 0.1096,
+        "combined_multifold_auc": 0.8263,
+        "combined_multifold_pr": 0.117,
+        "combined_chol1_auc": 0.8676,
+        "combined_chol3_auc": 0.7798,
+        "sert_wt_full_auc": 0.8529,
+        "sert_wt_full_pr": 0.1179
+      }
+    }
+  },
+  "prott5_xl": {
+    "control3a_gpcr_uniprot_wt": {
+      "n_unique_gpcrs": 35,
+      "zs_mapped_auc": 0.798,
+      "ft_all_wt_auc": 0.9255,
+      "ft_all_wt_pr": 0.4894,
+      "ft_mapped_auc": 0.9065,
+      "ft_mapped_pr": 0.4932,
+      "cb1_wt_champ22_auc": 0.9081,
+      "cb1_wt_champ22_pr": 0.5243
+    },
+    "control3b_nongpcr_and_sert": {
+      "n_nongpcr_all": 23,
+      "n_nongpcr_strict": 20,
+      "nongpcr_23": {
+        "zeroshot_auc": 0.7148,
+        "zeroshot_pr": 0.1004,
+        "gpcr_only_ood_auc": 0.7187,
+        "gpcr_only_ood_pr": 0.1289,
+        "nongpcr_cv_auc": 0.7525,
+        "nongpcr_cv_pr": 0.109,
+        "combined_cv_auc": 0.7597,
+        "combined_cv_pr": 0.1272
+      },
+      "nongpcr_20_strict": {
+        "zeroshot_auc": 0.7165,
+        "gpcr_only_ood_auc": 0.7293,
+        "nongpcr_cv_auc": 0.7633,
+        "combined_cv_auc": 0.7665,
+        "combined_cv_pr": 0.1213
+      },
+      "sert_7lia_ood": {
+        "gpcr_only_auc": 0.7801,
+        "gpcr_only_pr": 0.0874,
+        "combined_multifold_auc": 0.8333,
+        "combined_multifold_pr": 0.104,
+        "combined_chol1_auc": 0.8524,
+        "combined_chol3_auc": 0.8101,
+        "sert_wt_full_auc": 0.8602,
+        "sert_wt_full_pr": 0.1063
+      }
+    }
+  }
+}

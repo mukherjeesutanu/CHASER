@@ -1,0 +1,78 @@
+{
+  "ankh_large": {
+    "perm_controls": {
+      "LogReg": {
+        "roc_auc": 0.5259,
+        "pr_auc": 0.0773
+      },
+      "RandomForest": {
+        "roc_auc": 0.5327,
+        "pr_auc": 0.0849
+      },
+      "MLP": {
+        "roc_auc": 0.4939,
+        "pr_auc": 0.0716
+      }
+    },
+    "attention_matched": {
+      "CB1_7FEE_CHAMP": {
+        "n_hs": 22,
+        "n_hs_tm": 22,
+        "n_pairs_sep8": 211,
+        "fold_vs_global_bg": 1.181,
+        "fold_vs_tm_matched": 1.13,
+        "p_matched_mean": 0.1508,
+        "max_fold_vs_tm_matched": 1.021,
+        "p_matched_max": 0.4176,
+        "best_head": "L46H12",
+        "best_head_fold_vs_global": 2.82,
+        "p_fwer_best_head": 0.1778
+      },
+      "SERT_7LIA_CHOL": {
+        "n_hs": 17,
+        "n_hs_tm": 15,
+        "n_pairs_sep8": 111,
+        "fold_vs_global_bg": 1.164,
+        "fold_vs_tm_matched": 1.134,
+        "p_matched_mean": 0.1858,
+        "max_fold_vs_tm_matched": 1.905,
+        "p_matched_max": 0.001,
+        "best_head": "L45H0",
+        "best_head_fold_vs_global": 11.041,
+        "p_fwer_best_head": 0.001
+      }
+    },
+    "control3b": {
+      "n_nongpcr_all": 23,
+      "n_nongpcr_strict": 19,
+      "nongpcr_23": {
+        "zeroshot_auc": 0.7253,
+        "gpcr_only_ood_auc": 0.7092,
+        "nongpcr_cv_auc": 0.7597,
+        "combined_cv_auc": 0.7585,
+        "combined_cv_pr": 0.1322
+      },
+      "nongpcr_19_strict": {
+        "zeroshot_auc": 0.7257,
+        "gpcr_only_ood_auc": 0.722,
+        "nongpcr_cv_auc": 0.7473,
+        "combined_cv_auc": 0.755,
+        "combined_cv_pr": 0.1283
+      },
+      "sert_7lia_ood": {
+        "gpcr_only_auc": 0.8052,
+        "gpcr_only_pr": 0.1249,
+        "gpcr_only_chol1": 0.8623,
+        "gpcr_only_chol3": 0.7509,
+        "combined_multifold_auc": 0.8395,
+        "combined_multifold_pr": 0.1411,
+        "combined_chol1_auc": 0.8716,
+        "combined_chol3_auc": 0.8109,
+        "combined_noddat_auc": 0.8208,
+        "combined_noddat_chol1": 0.8488,
+        "combined_noddat_chol3": 0.803,
+        "sert_wt_full_auc": 0.8632
+      }
+    }
+  }
+}

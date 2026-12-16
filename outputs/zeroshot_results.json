@@ -1,0 +1,584 @@
+{
+  "atlas_55_gpcrs": {
+    "Seq_CRAC": {
+      "roc_auc": 0.4827,
+      "pr_auc": 0.0699,
+      "mean_prot_auc": 0.4839,
+      "top25_recall": 0.0658
+    },
+    "Seq_CARC": {
+      "roc_auc": 0.4795,
+      "pr_auc": 0.0695,
+      "mean_prot_auc": 0.4776,
+      "top25_recall": 0.0434
+    },
+    "Seq_CRAC_CARC": {
+      "roc_auc": 0.4676,
+      "pr_auc": 0.0683,
+      "mean_prot_auc": 0.4667,
+      "top25_recall": 0.0606
+    },
+    "Seq_CRAC_CARC_smooth": {
+      "roc_auc": 0.4903,
+      "pr_auc": 0.067,
+      "mean_prot_auc": 0.4823,
+      "top25_recall": 0.0496
+    },
+    "Seq_KyteDoolittle_TM19": {
+      "roc_auc": 0.7079,
+      "pr_auc": 0.1301,
+      "mean_prot_auc": 0.7122,
+      "top25_recall": 0.1814
+    },
+    "Seq_SterolAA_5aa": {
+      "roc_auc": 0.6267,
+      "pr_auc": 0.0967,
+      "mean_prot_auc": 0.6267,
+      "top25_recall": 0.1327
+    },
+    "esm2_8m_MLM_Hydrophobic": {
+      "roc_auc": 0.7322,
+      "pr_auc": 0.1365,
+      "mean_prot_auc": 0.7363,
+      "top25_recall": 0.1644
+    },
+    "esm2_8m_MLM_SterolLogOdds": {
+      "roc_auc": 0.749,
+      "pr_auc": 0.1437,
+      "mean_prot_auc": 0.7536,
+      "top25_recall": 0.1819
+    },
+    "esm2_8m_MLM_SterolLO_win3": {
+      "roc_auc": 0.6854,
+      "pr_auc": 0.1313,
+      "mean_prot_auc": 0.689,
+      "top25_recall": 0.2039
+    },
+    "esm2_8m_MLM_Aromatic": {
+      "roc_auc": 0.5883,
+      "pr_auc": 0.094,
+      "mean_prot_auc": 0.5897,
+      "top25_recall": 0.1286
+    },
+    "esm2_8m_MLM_Conservation": {
+      "roc_auc": 0.6587,
+      "pr_auc": 0.0964,
+      "mean_prot_auc": 0.6616,
+      "top25_recall": 0.0879
+    },
+    "esm2_8m_MLM_WTLogProb": {
+      "roc_auc": 0.5669,
+      "pr_auc": 0.083,
+      "mean_prot_auc": 0.5689,
+      "top25_recall": 0.0908
+    },
+    "esm2_8m_MLM_Sterol_x_Cons": {
+      "roc_auc": 0.7525,
+      "pr_auc": 0.142,
+      "mean_prot_auc": 0.7541,
+      "top25_recall": 0.1651
+    },
+    "esm2_8m_Attn_LR_Degree": {
+      "roc_auc": 0.6501,
+      "pr_auc": 0.1053,
+      "mean_prot_auc": 0.651,
+      "top25_recall": 0.1417
+    },
+    "esm2_8m_Attn_LR_Peak": {
+      "roc_auc": 0.5767,
+      "pr_auc": 0.085,
+      "mean_prot_auc": 0.5816,
+      "top25_recall": 0.0929
+    },
+    "esm2_8m_Attn_to_Arom": {
+      "roc_auc": 0.5679,
+      "pr_auc": 0.093,
+      "mean_prot_auc": 0.5791,
+      "top25_recall": 0.152
+    },
+    "esm2_8m_Attn_to_Sterol": {
+      "roc_auc": 0.5844,
+      "pr_auc": 0.095,
+      "mean_prot_auc": 0.5886,
+      "top25_recall": 0.1429
+    },
+    "esm2_8m_Hydro_x_Attn": {
+      "roc_auc": 0.7576,
+      "pr_auc": 0.156,
+      "mean_prot_auc": 0.7595,
+      "top25_recall": 0.2015
+    },
+    "esm2_8m_Emb_MotifSim": {
+      "roc_auc": 0.5727,
+      "pr_auc": 0.0853,
+      "mean_prot_auc": 0.5719,
+      "top25_recall": 0.1167
+    },
+    "esm2_150m_MLM_Hydrophobic": {
+      "roc_auc": 0.687,
+      "pr_auc": 0.112,
+      "mean_prot_auc": 0.6901,
+      "top25_recall": 0.1361
+    },
+    "esm2_150m_MLM_SterolLogOdds": {
+      "roc_auc": 0.7043,
+      "pr_auc": 0.1195,
+      "mean_prot_auc": 0.7079,
+      "top25_recall": 0.1403
+    },
+    "esm2_150m_MLM_SterolLO_win3": {
+      "roc_auc": 0.6496,
+      "pr_auc": 0.1129,
+      "mean_prot_auc": 0.653,
+      "top25_recall": 0.1823
+    },
+    "esm2_150m_MLM_Aromatic": {
+      "roc_auc": 0.5878,
+      "pr_auc": 0.0987,
+      "mean_prot_auc": 0.5885,
+      "top25_recall": 0.1312
+    },
+    "esm2_150m_MLM_Conservation": {
+      "roc_auc": 0.544,
+      "pr_auc": 0.0787,
+      "mean_prot_auc": 0.5442,
+      "top25_recall": 0.0756
+    },
+    "esm2_150m_MLM_WTLogProb": {
+      "roc_auc": 0.5301,
+      "pr_auc": 0.0777,
+      "mean_prot_auc": 0.5299,
+      "top25_recall": 0.078
+    },
+    "esm2_150m_MLM_Sterol_x_Cons": {
+      "roc_auc": 0.6969,
+      "pr_auc": 0.1198,
+      "mean_prot_auc": 0.6995,
+      "top25_recall": 0.1349
+    },
+    "esm2_150m_Attn_LR_Degree": {
+      "roc_auc": 0.451,
+      "pr_auc": 0.0632,
+      "mean_prot_auc": 0.4533,
+      "top25_recall": 0.0784
+    },
+    "esm2_150m_Attn_LR_Peak": {
+      "roc_auc": 0.5231,
+      "pr_auc": 0.0798,
+      "mean_prot_auc": 0.5219,
+      "top25_recall": 0.1131
+    },
+    "esm2_150m_Attn_to_Arom": {
+      "roc_auc": 0.4962,
+      "pr_auc": 0.0649,
+      "mean_prot_auc": 0.5024,
+      "top25_recall": 0.0394
+    },
+    "esm2_150m_Attn_to_Sterol": {
+      "roc_auc": 0.5474,
+      "pr_auc": 0.0747,
+      "mean_prot_auc": 0.5488,
+      "top25_recall": 0.0665
+    },
+    "esm2_150m_Hydro_x_Attn": {
+      "roc_auc": 0.7052,
+      "pr_auc": 0.119,
+      "mean_prot_auc": 0.7076,
+      "top25_recall": 0.125
+    },
+    "esm2_150m_Emb_MotifSim": {
+      "roc_auc": 0.6027,
+      "pr_auc": 0.0911,
+      "mean_prot_auc": 0.6142,
+      "top25_recall": 0.1541
+    }
+  },
+  "champ_7fee": {
+    "Seq_CRAC": {
+      "roc_auc": 0.5166,
+      "pr_auc": 0.0786,
+      "spearman_ps": 0.0525,
+      "spearman_p": 0.373,
+      "top25_recall": 0.1818
+    },
+    "Seq_CARC": {
+      "roc_auc": 0.4413,
+      "pr_auc": 0.0713,
+      "spearman_ps": -0.025,
+      "spearman_p": 0.671,
+      "top25_recall": 0.0909
+    },
+    "Seq_CRAC_CARC": {
+      "roc_auc": 0.4729,
+      "pr_auc": 0.0725,
+      "spearman_ps": 0.0337,
+      "spearman_p": 0.567,
+      "top25_recall": 0.1364
+    },
+    "Seq_CRAC_CARC_smooth": {
+      "roc_auc": 0.5179,
+      "pr_auc": 0.0771,
+      "spearman_ps": 0.078,
+      "spearman_p": 0.185,
+      "top25_recall": 0.1364
+    },
+    "Seq_KyteDoolittle_TM19": {
+      "roc_auc": 0.7751,
+      "pr_auc": 0.2775,
+      "spearman_ps": 0.5007,
+      "spearman_p": 8.26e-20,
+      "top25_recall": 0.3182
+    },
+    "Seq_SterolAA_5aa": {
+      "roc_auc": 0.6654,
+      "pr_auc": 0.1348,
+      "spearman_ps": 0.281,
+      "spearman_p": 1.15e-06,
+      "top25_recall": 0.1364
+    },
+    "esm2_8m_MLM_Hydrophobic": {
+      "roc_auc": 0.6657,
+      "pr_auc": 0.1319,
+      "spearman_ps": 0.3295,
+      "spearman_p": 9.06e-09,
+      "top25_recall": 0.1364
+    },
+    "esm2_8m_MLM_SterolLogOdds": {
+      "roc_auc": 0.7005,
+      "pr_auc": 0.1429,
+      "spearman_ps": 0.3871,
+      "spearman_p": 8.34e-12,
+      "top25_recall": 0.1364
+    },
+    "esm2_8m_MLM_SterolLO_win3": {
+      "roc_auc": 0.6357,
+      "pr_auc": 0.1381,
+      "spearman_ps": 0.3613,
+      "spearman_p": 2.28e-10,
+      "top25_recall": 0.2273
+    },
+    "esm2_8m_MLM_Aromatic": {
+      "roc_auc": 0.5288,
+      "pr_auc": 0.0997,
+      "spearman_ps": 0.1569,
+      "spearman_p": 0.00743,
+      "top25_recall": 0.0455
+    },
+    "esm2_8m_MLM_Conservation": {
+      "roc_auc": 0.665,
+      "pr_auc": 0.1386,
+      "spearman_ps": 0.2527,
+      "spearman_p": 1.33e-05,
+      "top25_recall": 0.1364
+    },
+    "esm2_8m_MLM_WTLogProb": {
+      "roc_auc": 0.6228,
+      "pr_auc": 0.1538,
+      "spearman_ps": 0.1326,
+      "spearman_p": 0.0239,
+      "top25_recall": 0.1818
+    },
+    "esm2_8m_MLM_Sterol_x_Cons": {
+      "roc_auc": 0.7359,
+      "pr_auc": 0.1552,
+      "spearman_ps": 0.4122,
+      "spearman_p": 2.55e-13,
+      "top25_recall": 0.1818
+    },
+    "esm2_8m_Attn_LR_Degree": {
+      "roc_auc": 0.6106,
+      "pr_auc": 0.1249,
+      "spearman_ps": 0.2636,
+      "spearman_p": 5.36e-06,
+      "top25_recall": 0.1364
+    },
+    "esm2_8m_Attn_LR_Peak": {
+      "roc_auc": 0.4982,
+      "pr_auc": 0.083,
+      "spearman_ps": 0.1867,
+      "spearman_p": 0.00141,
+      "top25_recall": 0.0909
+    },
+    "esm2_8m_Attn_to_Arom": {
+      "roc_auc": 0.5605,
+      "pr_auc": 0.0954,
+      "spearman_ps": 0.1221,
+      "spearman_p": 0.0377,
+      "top25_recall": 0.0455
+    },
+    "esm2_8m_Attn_to_Sterol": {
+      "roc_auc": 0.618,
+      "pr_auc": 0.1208,
+      "spearman_ps": 0.2035,
+      "spearman_p": 0.000489,
+      "top25_recall": 0.1364
+    },
+    "esm2_8m_Hydro_x_Attn": {
+      "roc_auc": 0.7246,
+      "pr_auc": 0.1486,
+      "spearman_ps": 0.4143,
+      "spearman_p": 1.87e-13,
+      "top25_recall": 0.1818
+    },
+    "esm2_8m_Emb_MotifSim": {
+      "roc_auc": 0.5935,
+      "pr_auc": 0.1055,
+      "spearman_ps": 0.2982,
+      "spearman_p": 2.3e-07,
+      "top25_recall": 0.1364
+    },
+    "esm2_150m_MLM_Hydrophobic": {
+      "roc_auc": 0.6567,
+      "pr_auc": 0.1416,
+      "spearman_ps": 0.2416,
+      "spearman_p": 3.2e-05,
+      "top25_recall": 0.1364
+    },
+    "esm2_150m_MLM_SterolLogOdds": {
+      "roc_auc": 0.6964,
+      "pr_auc": 0.1496,
+      "spearman_ps": 0.2556,
+      "spearman_p": 1.04e-05,
+      "top25_recall": 0.0909
+    },
+    "esm2_150m_MLM_SterolLO_win3": {
+      "roc_auc": 0.6474,
+      "pr_auc": 0.1264,
+      "spearman_ps": 0.2993,
+      "spearman_p": 2.06e-07,
+      "top25_recall": 0.1364
+    },
+    "esm2_150m_MLM_Aromatic": {
+      "roc_auc": 0.6601,
+      "pr_auc": 0.1723,
+      "spearman_ps": 0.2057,
+      "spearman_p": 0.000422,
+      "top25_recall": 0.2273
+    },
+    "esm2_150m_MLM_Conservation": {
+      "roc_auc": 0.6085,
+      "pr_auc": 0.113,
+      "spearman_ps": 0.1307,
+      "spearman_p": 0.0261,
+      "top25_recall": 0.0909
+    },
+    "esm2_150m_MLM_WTLogProb": {
+      "roc_auc": 0.5512,
+      "pr_auc": 0.1082,
+      "spearman_ps": 0.0531,
+      "spearman_p": 0.368,
+      "top25_recall": 0.1364
+    },
+    "esm2_150m_MLM_Sterol_x_Cons": {
+      "roc_auc": 0.7174,
+      "pr_auc": 0.1707,
+      "spearman_ps": 0.287,
+      "spearman_p": 6.62e-07,
+      "top25_recall": 0.0909
+    },
+    "esm2_150m_Attn_LR_Degree": {
+      "roc_auc": 0.4359,
+      "pr_auc": 0.0779,
+      "spearman_ps": -0.0784,
+      "spearman_p": 0.183,
+      "top25_recall": 0.0455
+    },
+    "esm2_150m_Attn_LR_Peak": {
+      "roc_auc": 0.4856,
+      "pr_auc": 0.0849,
+      "spearman_ps": -0.0063,
+      "spearman_p": 0.915,
+      "top25_recall": 0.0455
+    },
+    "esm2_150m_Attn_to_Arom": {
+      "roc_auc": 0.4342,
+      "pr_auc": 0.0663,
+      "spearman_ps": -0.0039,
+      "spearman_p": 0.947,
+      "top25_recall": 0.0455
+    },
+    "esm2_150m_Attn_to_Sterol": {
+      "roc_auc": 0.5404,
+      "pr_auc": 0.084,
+      "spearman_ps": 0.1243,
+      "spearman_p": 0.0344,
+      "top25_recall": 0.0909
+    },
+    "esm2_150m_Hydro_x_Attn": {
+      "roc_auc": 0.6962,
+      "pr_auc": 0.1625,
+      "spearman_ps": 0.2787,
+      "spearman_p": 1.42e-06,
+      "top25_recall": 0.0909
+    },
+    "esm2_150m_Emb_MotifSim": {
+      "roc_auc": 0.5349,
+      "pr_auc": 0.0847,
+      "spearman_ps": 0.162,
+      "spearman_p": 0.0057,
+      "top25_recall": 0.0909
+    }
+  },
+  "sert_7lia": {
+    "Seq_CRAC": {
+      "roc_auc": 0.4483,
+      "pr_auc": 0.0315,
+      "top30_recall": 0.0
+    },
+    "Seq_CARC": {
+      "roc_auc": 0.603,
+      "pr_auc": 0.0511,
+      "top30_recall": 0.0
+    },
+    "Seq_CRAC_CARC": {
+      "roc_auc": 0.558,
+      "pr_auc": 0.0373,
+      "top30_recall": 0.0
+    },
+    "Seq_CRAC_CARC_smooth": {
+      "roc_auc": 0.5442,
+      "pr_auc": 0.0413,
+      "top30_recall": 0.1765
+    },
+    "Seq_KyteDoolittle_TM19": {
+      "roc_auc": 0.5663,
+      "pr_auc": 0.0423,
+      "top30_recall": 0.0
+    },
+    "Seq_SterolAA_5aa": {
+      "roc_auc": 0.6439,
+      "pr_auc": 0.0511,
+      "top30_recall": 0.0588
+    },
+    "esm2_8m_MLM_Hydrophobic": {
+      "roc_auc": 0.7422,
+      "pr_auc": 0.0799,
+      "top30_recall": 0.1176
+    },
+    "esm2_8m_MLM_SterolLogOdds": {
+      "roc_auc": 0.7481,
+      "pr_auc": 0.0851,
+      "top30_recall": 0.1176
+    },
+    "esm2_8m_MLM_SterolLO_win3": {
+      "roc_auc": 0.7618,
+      "pr_auc": 0.0879,
+      "top30_recall": 0.1176
+    },
+    "esm2_8m_MLM_Aromatic": {
+      "roc_auc": 0.6309,
+      "pr_auc": 0.0499,
+      "top30_recall": 0.0588
+    },
+    "esm2_8m_MLM_Conservation": {
+      "roc_auc": 0.7262,
+      "pr_auc": 0.0822,
+      "top30_recall": 0.1176
+    },
+    "esm2_8m_MLM_WTLogProb": {
+      "roc_auc": 0.6067,
+      "pr_auc": 0.0563,
+      "top30_recall": 0.1176
+    },
+    "esm2_8m_MLM_Sterol_x_Cons": {
+      "roc_auc": 0.7489,
+      "pr_auc": 0.0861,
+      "top30_recall": 0.1176
+    },
+    "esm2_8m_Attn_LR_Degree": {
+      "roc_auc": 0.3837,
+      "pr_auc": 0.0261,
+      "top30_recall": 0.0
+    },
+    "esm2_8m_Attn_LR_Peak": {
+      "roc_auc": 0.4881,
+      "pr_auc": 0.0319,
+      "top30_recall": 0.0588
+    },
+    "esm2_8m_Attn_to_Arom": {
+      "roc_auc": 0.4576,
+      "pr_auc": 0.029,
+      "top30_recall": 0.0
+    },
+    "esm2_8m_Attn_to_Sterol": {
+      "roc_auc": 0.3551,
+      "pr_auc": 0.0244,
+      "top30_recall": 0.0
+    },
+    "esm2_8m_Hydro_x_Attn": {
+      "roc_auc": 0.7026,
+      "pr_auc": 0.0698,
+      "top30_recall": 0.0588
+    },
+    "esm2_8m_Emb_MotifSim": {
+      "roc_auc": 0.6528,
+      "pr_auc": 0.0446,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_MLM_Hydrophobic": {
+      "roc_auc": 0.6412,
+      "pr_auc": 0.0481,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_MLM_SterolLogOdds": {
+      "roc_auc": 0.6421,
+      "pr_auc": 0.0488,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_MLM_SterolLO_win3": {
+      "roc_auc": 0.5926,
+      "pr_auc": 0.0517,
+      "top30_recall": 0.0588
+    },
+    "esm2_150m_MLM_Aromatic": {
+      "roc_auc": 0.6454,
+      "pr_auc": 0.0454,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_MLM_Conservation": {
+      "roc_auc": 0.4802,
+      "pr_auc": 0.0301,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_MLM_WTLogProb": {
+      "roc_auc": 0.4808,
+      "pr_auc": 0.0309,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_MLM_Sterol_x_Cons": {
+      "roc_auc": 0.6165,
+      "pr_auc": 0.0455,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_Attn_LR_Degree": {
+      "roc_auc": 0.3613,
+      "pr_auc": 0.0242,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_Attn_LR_Peak": {
+      "roc_auc": 0.4518,
+      "pr_auc": 0.0308,
+      "top30_recall": 0.0588
+    },
+    "esm2_150m_Attn_to_Arom": {
+      "roc_auc": 0.5592,
+      "pr_auc": 0.0344,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_Attn_to_Sterol": {
+      "roc_auc": 0.4426,
+      "pr_auc": 0.0281,
+      "top30_recall": 0.0
+    },
+    "esm2_150m_Hydro_x_Attn": {
+      "roc_auc": 0.6116,
+      "pr_auc": 0.043,
+      "top30_recall": 0.0588
+    },
+    "esm2_150m_Emb_MotifSim": {
+      "roc_auc": 0.6151,
+      "pr_auc": 0.0522,
+      "top30_recall": 0.0588
+    }
+  }
+}

@@ -1,0 +1,81 @@
+# Cholesterol-Binding Hotspot Prediction from Sequence with ESM-2, ProtT5-XL, Ankh-Large, and ESMC-6B
+
+Complete benchmark across **6 protein language models** (`ESM-2 8M`, `ESM-2 150M`, `ESM-2 650M`, `ProtT5-XL`, `Ankh-Large`, and `ESMC-6B`) evaluated against the **CHAMP** protocol (*J. Chem. Inf. Model.* 2026, `66(19):12667`), `GPCRCholesterolAtlas`, crystallographic `CB1`/`SERT` sterol structures (`5.0 Å` heavy-atom cutoff), 35 deduplicated WT UniProt GPCRs, and a PDB-complex-grouped panel of 23 non-Class-A TM proteins (19 strictly non-GPCR, `>= 3` TM helices, `<40%` identity).
+
+---
+
+## Table 1 — 55 Class A GPCRs (Superfamily-Out 5-Fold CV, `<= 39.9%` Cross-Fold Seq ID) + Control #1 (`LF-TM`) & Control #2A (10,000-Resample Protein-Cluster Bootstrap 95% CIs)
+Base positive rate: `7.15%` (`1,120 / 15,669` residues); inside `LF-TM` (`|z - z_mid| <= 16 Å`, `rSASA >= 0.20`): `19.20%` (`734 / 3,823` residues). Zero-shot rows use a single *a priori* uniform scoring function (`ZS_Emb_SterolContrast`), frozen probe rows fix `MLP` *a priori*, and multi-layer finetuned models share an equalized **Top-2-block, 12-epoch** training budget (`10,000`-resample Holm-Bonferroni comparison: `Ankh-Large` vs. `3D_Struct_Env_RF`, `p_Holm < 0.001`).
+
+| Method | Regime | ROC-AUC [95% CI] | PR-AUC [95% CI] | LF-TM AUC [95% CI] | LF-TM PR | Top-25 Recall [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| `CRAC / CARC` | Motif baseline | 0.4676 [0.455, 0.480] | 0.0683 [0.065, 0.072] | 0.4663 [0.450, 0.482] | 0.1839 | 0.0606 [0.046, 0.075] |
+| `KD_TM19` | Hydrophobicity | 0.7079 [0.694, 0.722] | 0.1301 [0.119, 0.144] | 0.5806 [0.556, 0.604] | 0.2268 | 0.1814 [0.161, 0.203] |
+| `3D Bilayer x SASA` | 3D Geometry | 0.7779 [0.763, 0.793] | 0.1881 [0.175, 0.204] | 0.5827 [0.561, 0.604] | 0.2210 | 0.2839 [0.262, 0.307] |
+| `3D Struct RF` (25-feat) | 3D SASA+Z+AA | 0.8744 [0.865, 0.884] | 0.3614 [0.340, 0.384] | 0.7229 [0.707, 0.740] | 0.3702 | 0.4121 [0.390, 0.435] |
+| `3D Struct Env RF` (35-feat) | 3D SASA+Z+Pack+HSE | 0.8860 [0.876, 0.895] | 0.3891 [0.364, 0.415] | 0.7525 [0.735, 0.771] | 0.4244 | 0.4615 [0.436, 0.487] |
+| `ESM-2 8M` (`Contrast`) | Zero-shot | 0.8042 [0.792, 0.817] | 0.1902 [0.177, 0.207] | 0.6494 [0.630, 0.670] | 0.2521 | 0.2960 [0.273, 0.319] |
+| `ESM-2 150M` (`Contrast`) | Zero-shot | 0.7835 [0.773, 0.794] | 0.1710 [0.161, 0.183] | 0.6717 [0.655, 0.689] | 0.2954 | 0.2367 [0.214, 0.261] |
+| `ESM-2 650M` (`Contrast`) | Zero-shot | 0.7772 [0.768, 0.787] | 0.1627 [0.151, 0.177] | 0.6764 [0.660, 0.693] | 0.2887 | 0.2268 [0.203, 0.252] |
+| **`ProtT5-XL`** (`Contrast`) | **Zero-shot** | **0.8001** [0.789, 0.811] | **0.2378** [0.219, 0.261] | 0.6633 [0.646, 0.680] | **0.3072** | **0.3449** [0.317, 0.373] |
+| `Ankh-Large` (`Contrast`) | Zero-shot | 0.7899 [0.778, 0.802] | 0.2013 [0.187, 0.220] | 0.6485 [0.632, 0.665] | 0.2686 | 0.3185 [0.294, 0.345] |
+| `ESMC-6B` (`Contrast`) | Zero-shot | 0.7125 [0.698, 0.728] | 0.1336 [0.124, 0.145] | 0.5988 [0.577, 0.619] | 0.2375 | 0.1987 [0.179, 0.221] |
+| `ESM-2 8M` (`MLP`) | Frozen probe | 0.8889 [0.879, 0.899] | 0.4261 [0.394, 0.459] | 0.7442 [0.723, 0.766] | 0.4276 | 0.4693 [0.443, 0.495] |
+| `ESM-2 150M` (`MLP`) | Frozen probe | 0.8926 [0.883, 0.902] | 0.4395 [0.415, 0.464] | 0.7564 [0.738, 0.774] | 0.4455 | 0.5004 [0.477, 0.525] |
+| `ESM-2 650M` (`MLP`) | Frozen probe | 0.8831 [0.873, 0.893] | 0.4127 [0.388, 0.440] | 0.7528 [0.731, 0.773] | 0.4439 | 0.4814 [0.455, 0.509] |
+| `ProtT5-XL` (`MLP`) | Frozen probe | **0.9024** [0.894, 0.911] | 0.4422 [0.410, 0.475] | 0.7744 [0.756, 0.793] | 0.4616 | **0.5172** [0.491, 0.543] |
+| `Ankh-Large` (`MLP`) | Frozen probe | 0.8986 [0.889, 0.908] | **0.4586** [0.430, 0.487] | **0.7843** [0.768, 0.800] | **0.4723** | 0.5131 [0.489, 0.538] |
+| `ESMC-6B` (`MLP`) | Frozen probe | 0.8836 [0.872, 0.895] | 0.4148 [0.382, 0.448] | 0.7551 [0.734, 0.776] | 0.4356 | 0.4768 [0.451, 0.505] |
+| `ESM-2 8M` (`Full`) | Finetuned | 0.8873 [0.877, 0.898] | 0.4067 [0.379, 0.438] | 0.7493 [0.728, 0.769] | 0.4233 | 0.4872 [0.461, 0.512] |
+| `ESM-2 150M` (`Top-2, 12ep`) | Finetuned | 0.9052 [0.897, 0.914] | 0.4494 [0.420, 0.483] | 0.7703 [0.752, 0.789] | 0.4656 | 0.5338 [0.509, 0.558] |
+| `ESM-2 650M` (`Top-2, 12ep`) | Finetuned | 0.8958 [0.885, 0.907] | 0.4299 [0.400, 0.467] | 0.7691 [0.746, 0.793] | 0.4500 | 0.5273 [0.496, 0.559] |
+| `ESMC-6B` (`Top-2, 12ep`) | Finetuned | 0.8995 [0.892, 0.907] | 0.4212 [0.393, 0.453] | 0.7746 [0.757, 0.793] | 0.4293 | 0.5163 [0.494, 0.541] |
+| `ProtT5-XL` (`Top-2, 12ep`) | Finetuned | 0.9075 [0.899, 0.916] | 0.4719 [0.435, 0.508] | 0.7902 [0.773, 0.807] | 0.4806 | **0.5503** [0.525, 0.576] |
+| **`Ankh-Large`** (`Top-2, 12ep`) | **Finetuned** | **0.9124** [0.904, 0.920] | **0.4810** [0.448, 0.516] | **0.7949** [0.778, 0.811] | **0.4874** | 0.5468 [0.522, 0.572] |
+
+*(3-seed stability: `ESM-2 150M` = `0.9045 ± 0.0010` AUC, `0.4468 ± 0.0034` PR; `Ankh-Large` = `0.9108 ± 0.0004` AUC, `0.4711 ± 0.0065` PR. All-probe LogReg/RF/MLP label-permutation controls across all 6 encoders: `0.4597–0.5327`.)*
+
+---
+
+## Table 2 — CB1 (`7FEE`) Leave-Cannabinoid-Out Match to CHAMP Observations (with 4-Covariate Partial Spearman)
+$\rho_{\mathrm{partial}}$ (4-cov) conditions simultaneously on `rSASA`, `|z - z_mid|`, `KD_win19`, and `KD_res`.
+
+| Method | CHAMP-22 AUC | CHAMP-22 PR | LF-TM AUC | Xtal-CLR AUC | $\rho_{\mathrm{ps}}$ | $\rho_{\mathrm{partial}}$ (4-cov, $p$) | $\rho_{\mathrm{pocket}}$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `CRAC / CARC` | 0.4729 | 0.0725 | — | 0.4657 | +0.0337 | — | -0.6071 |
+| `KD_TM19` | 0.7751 | 0.2775 | — | 0.7522 | +0.5007 | — | +0.6429 |
+| `3D NanoShaper GeomPts` | 0.6492 | 0.1270 | 0.5419 | — | +0.3257 | +0.1234 (0.0357) | — |
+| `3D Bilayer x SASA` | 0.8528 | 0.3175 | 0.6537 | — | +0.5895 | +0.2296 (7.96e-5) | — |
+| `3D Struct RF` (L-Cann) | 0.8680 | 0.3912 | 0.6088 | — | +0.5863 | +0.0799 (0.175) | — |
+| `3D Struct Env RF` (L-Cann) | 0.8550 | 0.3802 | 0.6175 | — | +0.5736 | +0.1085 (0.0651) | — |
+| `FT ESM-2 8M` | 0.8833 | 0.5108 | 0.7075 | 0.8544 | +0.6327 | +0.3451 (1.57e-9) | +0.7143 |
+| `FT ESM-2 150M` (`Top-2, 12ep`) | 0.8865 | 0.5194 | — | *(0.9174 Top-3)* | +0.6706 | +0.3764 (3.41e-11) | +0.7143 |
+| **`FT ESM-2 650M`** (`Top-2, 12ep`) | **0.9182** | 0.4544 | **0.7463** | 0.9094 | +0.6742 | +0.3507 (8.14e-10) | +0.6429 |
+| `FT ProtT5-XL` (`Top-2, 12ep`) | 0.8947 | 0.4943 | 0.6887 | 0.9067 | +0.6886 | +0.4085 (4.33e-13) | +0.7143 |
+| **`FT Ankh-Large`** (`Top-2, 12ep`) | 0.9043 | 0.4903 | 0.7038 | **0.9098** | **+0.7096** | **+0.4666** (4.36e-17) | **+0.8214** |
+| **`FT ESMC-6B`** (`Top-2, 12ep`) | 0.9008 | **0.5405** | *(0.7013 10ep)* | *(0.9013 10ep)* | +0.6770 | +0.3578 (3.46e-10) | +0.6429 |
+
+---
+
+## Table 3 — Control #3: 35 Deduplicated WT GPCRs, PDB-Complex-Grouped 23/19 Non-GPCR TM Proteins, and Two-Site SERT (`7LIA`) Case Study
+No SERT winner is bolded because the 17 crystallographic positives collapse to only two physical binding sites (`CHOL1` and `CHOL3`, $n_{\mathrm{sites}} = 2$).
+
+| Finetuned pLM | WT 35 Full (Mapped) | WT 35 PR | NG-23 GPCR-OOD | NG-19 Strict CV | NG-19 PR | SERT GPCR-Only (`C1`/`C3`) | SERT Excl. `dDAT` (`C1`/`C3`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `ESM-2 8M` | 0.9043 (0.8798) | 0.3891 | 0.6761 | 0.6979 | 0.0896 | 0.7572 (0.826/0.615) | 0.8242 (0.822/0.854) |
+| `ESM-2 150M` | 0.9224 (0.9004) | 0.4585 | 0.7313 | 0.7711 | 0.1138 | 0.6981 (0.739/0.678) | 0.7363 (0.737/0.770) |
+| `ESM-2 650M` | 0.9193 (0.8976) | 0.4587 | 0.6946 | 0.7628 | 0.1229 | 0.7620 (0.862/0.677) | 0.8133 (0.874/0.775) |
+| `ProtT5-XL` | 0.9255 (0.9065) | **0.4894** | 0.7169 | 0.7479 | 0.1148 | 0.7794 (0.818/0.736) | 0.7942 (0.799/0.809) |
+| `Ankh-Large` | 0.9242 (0.9042) | 0.4695 | 0.7092 | 0.7550 | 0.1283 | 0.8052 (0.862/0.751) | 0.8208 (0.849/0.803) |
+| **`ESMC-6B`** | **0.9275** (0.9029) | 0.4682 | **0.7379** | **0.7781** | **0.1369** | 0.7634 | 0.7872 (0.827/0.725) |
+
+---
+
+## Reproducibility, Dependencies & License
+- **Dependencies:** `requirements.txt` (`torch`, `transformers`, `esm`, `biopython`, `scikit-learn`, `scipy`, `matplotlib`, `numpy`, `requests`).
+- **License:** MIT (`LICENSE`).
+- **Revision Pipeline Scripts:**
+  - `src/rev_local_suite.py` (35-feat `3D_Struct_Env_RF`, NanoShaper baseline, 4-covariate partial Spearman, `ZS_Emb_SterolContrast` 8M/150M, equalized 150M Top-2/12ep, all-probe permutations)
+  - `src/rev_bootstrap_10k.py` (`10,000`-resample protein-cluster bootstrap + Holm-Bonferroni paired tests)
+  - `src/generate_si_tables_revised.py` & `src/12_make_figures.py`
+- **Manuscript & SI:** `manuscript/MANUSCRIPT_JCIM.pdf`, `manuscript/SUPPORTING_INFORMATION.pdf`, `manuscript/COVER_LETTER.pdf`.

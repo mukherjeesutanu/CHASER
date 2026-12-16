@@ -1,0 +1,52 @@
+{
+  "ft_esm2_8m_full": {
+    "superfamily_out_cv": {
+      "roc_auc": 0.8873,
+      "pr_auc": 0.4067,
+      "tm_roc_auc": 0.869,
+      "tm_pr_auc": 0.4111,
+      "mean_prot_auc": 0.8915,
+      "top25_recall": 0.4872
+    },
+    "leave_cannabinoid_out_7fee": {
+      "roc_auc": 0.8833,
+      "pr_auc": 0.5108,
+      "tm_roc_auc": 0.8535,
+      "tm_pr_auc": 0.5155,
+      "spearman_ps": 0.6327,
+      "top25_recall": 0.5
+    },
+    "cross_family_sert": {
+      "roc_auc": 0.7526,
+      "pr_auc": 0.0825,
+      "tm_roc_auc": 0.716,
+      "tm_pr_auc": 0.0857,
+      "top30_recall": 0.1765
+    }
+  },
+  "ft_esm2_150m_top3": {
+    "superfamily_out_cv": {
+      "roc_auc": 0.9071,
+      "pr_auc": 0.4585,
+      "tm_roc_auc": 0.8913,
+      "tm_pr_auc": 0.4625,
+      "mean_prot_auc": 0.9101,
+      "top25_recall": 0.5355
+    },
+    "leave_cannabinoid_out_7fee": {
+      "roc_auc": 0.8894,
+      "pr_auc": 0.4845,
+      "tm_roc_auc": 0.8578,
+      "tm_pr_auc": 0.4866,
+      "spearman_ps": 0.6726,
+      "top25_recall": 0.4545
+    },
+    "cross_family_sert": {
+      "roc_auc": 0.7064,
+      "pr_auc": 0.0631,
+      "tm_roc_auc": 0.6544,
+      "tm_pr_auc": 0.0654,
+      "top30_recall": 0.1176
+    }
+  }
+}

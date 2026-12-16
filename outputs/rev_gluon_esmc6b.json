@@ -1,0 +1,53 @@
+{
+  "perm_controls": {
+    "LogReg": {
+      "roc_auc": 0.5273,
+      "pr_auc": 0.0774
+    },
+    "RandomForest": {
+      "roc_auc": 0.4906,
+      "pr_auc": 0.0761
+    },
+    "MLP": {
+      "roc_auc": 0.4851,
+      "pr_auc": 0.0685
+    }
+  },
+  "top2_12ep": {
+    "roc_auc": 0.8995,
+    "pr_auc": 0.4212,
+    "cb1_7fee_auc": 0.9008,
+    "cb1_7fee_pr": 0.5405,
+    "cb1_7fee_rho_ps": 0.677
+  },
+  "control3b": {
+    "n_nongpcr_all": 23,
+    "n_nongpcr_strict": 19,
+    "nongpcr_23": {
+      "zeroshot_auc": 0.6901,
+      "gpcr_only_ood_auc": 0.7379,
+      "nongpcr_cv_auc": 0.7755,
+      "combined_cv_auc": 0.7792,
+      "combined_cv_pr": 0.1351
+    },
+    "nongpcr_19_strict": {
+      "zeroshot_auc": 0.6836,
+      "gpcr_only_ood_auc": 0.749,
+      "nongpcr_cv_auc": 0.7669,
+      "combined_cv_auc": 0.7781,
+      "combined_cv_pr": 0.1369
+    },
+    "sert_7lia_ood": {
+      "gpcr_only_auc": 0.7634,
+      "gpcr_only_pr": 0.0811,
+      "combined_multifold_auc": 0.8046,
+      "combined_multifold_pr": 0.1014,
+      "combined_chol1_auc": 0.8506,
+      "combined_chol3_auc": 0.727,
+      "combined_noddat_auc": 0.7872,
+      "combined_noddat_chol1": 0.827,
+      "combined_noddat_chol3": 0.7247,
+      "sert_wt_full_auc": 0.8323
+    }
+  }
+}
