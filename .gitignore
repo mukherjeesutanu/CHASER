@@ -3,9 +3,10 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 
-# Raw PDB/structure downloads and large regenerable embedding caches
+# Raw PDB/structure downloads, large regenerable embedding caches & trained .pt checkpoints
 data/
 outputs/embeddings/
+models/
 
 # LaTeX build artifacts (keep .tex, .bib, figures/, and final .pdf deliverables)
 manuscript/*.aux

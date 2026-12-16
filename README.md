@@ -71,6 +71,23 @@ No SERT winner is bolded because the 17 crystallographic positives collapse to o
 
 ---
 
+## Interactive Web App & CLI
+
+1. **Train/build lightweight PyTorch inference ensembles** (already prebuilt locally in `models/`, reproducible anytime in ~6 min on CPU):
+   ```bash
+   python3 app/train_inference_bundle.py
+   ```
+2. **Launch the Web App GUI** (`http://127.0.0.1:7860`, interactive profile plot, sequence strip, clusters/residues table, CSV/JSON/PDB export, and optional `3Dmol.js` structure viewer):
+   ```bash
+   python3 launch_app.py --open
+   ```
+3. **Run batch FASTA predictions from CLI**:
+   ```bash
+   python3 predict_cli.py my_proteins.fasta -o hotspots.csv --model esm2_150m_ft_top2
+   ```
+
+---
+
 ## Reproducibility, Dependencies & License
 - **Dependencies:** `requirements.txt` (`torch`, `transformers`, `esm`, `biopython`, `scikit-learn`, `scipy`, `matplotlib`, `numpy`, `requests`).
 - **License:** MIT (`LICENSE`).

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CholHotspot-pLM — Sequence-Only Cholesterol Binding Hotspot Predictor</title>
+  <script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --border: #dce2ec;
+      --text: #162033;
+      --muted: #5b6980;
+      --primary: #0f4c81;
+      --primary-hover: #0a3860;
+      --accent: #c0392b;
+      --tm-bg: rgba(245, 196, 81, 0.22);
+      --tm-border: #d99b1e;
+      --shadow: 0 2px 10px rgba(15, 32, 65, 0.06);
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(125deg, #0d2b4e 0%, #144a75 65%, #1e6b8c 100%);
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hdr-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .layout {
+      max-width: 1440px;
+      margin: 18px auto;
+      padding: 0 18px 30px;
+      display: grid;
+      grid-template-columns: 370px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    textarea, input[type="text"], select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      min-height: 132px;
+      resize: vertical;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field { margin-bottom: 11px; }
+    .hint { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+    .example-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ex-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface2);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .ex-btn:hover { border-color: var(--primary); background: #eef4fb; }
+    .ex-btn strong { display: block; font-size: 0.81rem; color: var(--text); }
+    .ex-btn span { font-size: 0.73rem; color: var(--muted); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .k-label { font-size: 0.73rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .k-val { font-size: 1.24rem; font-weight: 700; margin-top: 2px; color: var(--primary); }
+    .kpi .k-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .btn-sec {
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .btn-sec:hover { border-color: var(--primary); color: var(--primary); }
+    #chart-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+    }
+    #chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      display: none;
+      background: rgba(18, 28, 46, 0.94);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      z-index: 999;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+    .seq-strip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 6px;
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .aa-cell {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      width: 19px;
+      padding: 1px 0;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: 700;
+      position: relative;
+    }
+    .aa-cell.tm { border-bottom: 2.5px solid var(--tm-border); }
+    .aa-cell.motif::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 2px;
+      right: 2px;
+      height: 2px;
+      background: #0f4c81;
+    }
+    .aa-idx {
+      font-size: 0.56rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid #edf0f5;
+    }
+    th {
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface2);
+      position: sticky;
+      top: 0;
+    }
+    .tbl-scroll { max-height: 270px; overflow-y: auto; border: 1px solid var(--border); border-radius: 7px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+    .pill-tm { background: var(--tm-bg); color: #8c5c00; }
+    .pill-loop { background: #edf1f7; color: #556278; }
+    .pill-motif { background: #e3f0fb; color: #0f4c81; }
+    #viewer3d {
+      width: 100%;
+      height: 360px;
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfdff;
+    }
+    .err-box {
+      display: none;
+      background: #fdecec;
+      border: 1px solid #f5b8b8;
+      color: #8f1d1d;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+    .note-banner {
+      background: #eef5fc;
+      border-left: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 0.81rem;
+      margin-bottom: 12px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 46px 24px;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CholHotspot-pLM</h1>
+      <p>Sequence-Only Prediction of Cholesterol-Binding Hotspots Using Protein Language Models</p>
+    </div>
+    <div class="badge-row">
+      <span class="hdr-badge">GPCRCholesterolAtlas &amp; CHAMP Validated</span>
+      <span class="hdr-badge">5-Fold Superfamily-Out Ensemble</span>
+      <span class="hdr-badge">CPU Fast Mode (&lt;1s / seq)</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside>
+      <div class="card">
+        <h2>1. Protein Input</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-mode="sequence" onclick="setMode('sequence')">FASTA / Seq</button>
+          <button class="tab-btn" data-mode="uniprot" onclick="setMode('uniprot')">UniProt ID</button>
+          <button class="tab-btn" data-mode="pdb_id" onclick="setMode('pdb_id')">PDB ID</button>
+        </div>
+
+        <div id="mode-sequence" class="mode-pane">
+          <div class="field">
+            <label for="seq-input">Amino Acid Sequence or FASTA</label>
+            <textarea id="seq-input" placeholder=">MyProtein&#10;MKTIIALSYIFCLVFA..."></textarea>
+            <div style="margin-top:6px;display:flex;gap:8px;align-items:center;">
+              <input type="file" id="fasta-file" accept=".fa,.fasta,.txt" style="font-size:0.76rem;" />
+            </div>
+          </div>
+        </div>
+
+        <div id="mode-uniprot" class="mode-pane" style="display:none;">
+          <div class="field">
+            <label for="uniprot-input">UniProt Accession</label>
+            <input type="text" id="uniprot-input" placeholder="e.g. P08908 (5-HT1A) or P31645 (SERT)" />
+            <div class="hint">Auto-fetches WT FASTA from UniProtKB &amp; WT structure from AlphaFold DB if available.</div>
+          </div>
+        </div>
+
+        <div id="mode-pdb_id" class="mode-pane" style="display:none;">
+          <div class="row-2 field">
+            <div>
+              <label for="pdb-input">RCSB PDB ID</label>
+              <input type="text" id="pdb-input" placeholder="e.g. 7FEE or 2RH1" />
+            </div>
+            <div>
+              <label for="pdb-chain">Chain (optional)</label>
+              <input type="text" id="pdb-chain" placeholder="Auto (longest)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pdb-upload">Optional 3D PDB Overlay (.pdb)</label>
+          <input type="file" id="pdb-upload" accept=".pdb,.ent" style="font-size:0.76rem;" />
+          <div class="hint" id="pdb-upload-status">Only used for 3D visualization &amp; B-factor export; prediction is strictly sequence-only.</div>
+        </div>
+
+        <h2 style="margin-top:14px;">2. Model &amp; Threshold</h2>
+        <div class="field">
+          <label for="model-select">pLM Ensemble</label>
+          <select id="model-select"></select>
+          <div class="hint" id="model-desc"></div>
+        </div>
+
+        <div class="field">
+          <label for="thresh-slider">Hotspot Cutoff: <span id="thresh-val">0.50</span></label>
+          <input type="range" id="thresh-slider" min="0.20" max="0.85" step="0.05" value="0.50" style="width:100%;"
+                 oninput="document.getElementById('thresh-val').textContent=parseFloat(this.value).toFixed(2)" />
+        </div>
+
+        <div id="err-box" class="err-box"></div>
+        <button id="run-btn" class="btn-primary" onclick="runPrediction()">Predict Cholesterol Hotspots</button>
+      </div>
+
+      <div class="card">
+        <h2>Benchmark Examples (1-Click)</h2>
+        <div id="examples-list" class="example-grid"></div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main>
+      <div id="empty-panel" class="card empty-state">
+        <h3 style="margin-top:0;color:var(--primary);">Ready to Map Cholesterol Hotspots</h3>
+        <p style="max-width:560px;margin:8px auto 0;">
+          Paste a FASTA sequence, fetch a UniProt or PDB entry on the left, or click any built-in benchmark (such as <strong>Human CB1 7FEE</strong> or <strong>Human SERT 7LIA</strong>) to inspect sequence-only hotspot probabilities, transmembrane segments, CRAC/CARC comparisons, and interactive 3D structure mapping.
+        </p>
+      </div>
+
+      <div id="results-panel" style="display:none;">
+        <div id="note-banner" class="note-banner" style="display:none;"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">Target Protein</div>
+            <div class="k-val" id="kpi-name" style="font-size:1.0rem;word-break:break-word;">—</div>
+            <div class="k-sub" id="kpi-len">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Predicted Hotspots</div>
+            <div class="k-val" id="kpi-nh">—</div>
+            <div class="k-sub" id="kpi-rate">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Top Peak Residue</div>
+            <div class="k-val" id="kpi-peak" style="color:var(--accent);">—</div>
+            <div class="k-sub" id="kpi-peak-sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">TM Belt (KD19 &gt; 0)</div>
+            <div class="k-val" id="kpi-tm">—</div>
+            <div class="k-sub" id="kpi-motifs">—</div>
+          </div>
+        </div>
+
+        <!-- Profile Plot -->
+        <div class="card">
+          <div class="toolbar">
+            <h2 style="margin:0;">Per-Residue Cholesterol Hotspot Profile</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-sec" onclick="downloadCSV()">Export CSV</button>
+              <button class="btn-sec" onclick="downloadJSON()">Export JSON</button>
+              <button class="btn-sec" id="dl-pdb-btn" style="display:none;" onclick="downloadPDB()">Download B-Factor PDB</button>
+            </div>
+          </div>
+          <div id="chart-wrap">
+            <svg id="profile-svg" width="100%" height="260" viewBox="0 0 920 260"></svg>
+          </div>
+          <div class="legend">
+            <span><span class="leg-dot" style="background:#c0392b;"></span>P(Hotspot) Mean</span>
+            <span><span class="leg-dot" style="background:rgba(192,57,43,0.22);"></span>&plusmn;1 SD (5-Fold Uncertainty)</span>
+            <span><span class="leg-dot" style="background:rgba(245,196,81,0.45);"></span>Predicted TM Region (KD19 &gt; 0)</span>
+            <span><span class="leg-dot" style="background:#0f4c81;"></span>CRAC/CARC Motif Span</span>
+          </div>
+        </div>
+
+        <!-- 3D Viewer (shown when PDB available) -->
+        <div class="card" id="viewer-card" style="display:none;">
+          <div class="toolbar">
+            <h2 style="margin:0;">3D Structure Mapping <span id="viewer-meta" style="font-weight:500;font-size:0.8rem;color:var(--muted);"></span></h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-sec" onclick="toggleSurface()">Toggle Surface</button>
+              <button class="btn-sec" onclick="reset3D()">Reset Camera</button>
+            </div>
+          </div>
+          <div id="viewer3d"></div>
+          <div class="legend">
+            <span>Color scale (B-factor = 100 &times; P(Hotspot)): <strong style="color:#2b5c8f;">Low (0.0)</strong> &rarr; <strong>Mid (0.45)</strong> &rarr; <strong style="color:#b81d13;">Hotspot (&ge;0.80)</strong>; Top-10 predicted side chains shown as sticks.</span>
+          </div>
+        </div>
+
+        <!-- Sequence Strip -->
+        <div class="card">
+          <h2>Sequence Hotspot Heatmap <span style="font-weight:500;font-size:0.78rem;color:var(--muted);">Hover residues for score &amp; rank (amber underline = TM; top blue bar = CRAC/CARC)</span></h2>
+          <div id="seq-strip" class="seq-strip"></div>
+        </div>
+
+        <!-- Clusters & Ranked Residues -->
+        <div class="row-2">
+          <div class="card">
+            <h2>Putative Sterol-Binding Grooves (Clusters)</h2>
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>Span</th><th>Peak</th><th>Mean P</th><th>TM Frac</th><th>Segment</th></tr>
+                </thead>
+                <tbody id="cluster-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Top 25 Ranked Hotspot Residues</h2>
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr><th>Rank</th><th>Res</th><th>P &plusmn; SD</th><th>ZS</th><th>KD19</th><th>Zone / Motif</th></tr>
+                </thead>
+                <tbody id="top-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="chart-tooltip"></div>
+
+  <script>
+    let currentMode = "sequence";
+    let uploadedPdbText = "";
+    let lastResult = null;
+    let viewer = null;
+    let showSurface = false;
+
+    async function initApp() {
+      const res = await fetch("/api/meta");
+      const data = await res.json();
+      const sel = document.getElementById("model-select");
+      data.models.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.key;
+        opt.textContent = m.label;
+        opt.dataset.desc = m.description;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", updateModelDesc);
+      updateModelDesc();
+
+      const exDiv = document.getElementById("examples-list");
+      data.examples.forEach((ex) => {
+        const b = document.createElement("button");
+        b.className = "ex-btn";
+        b.innerHTML = `<strong>${ex.title}</strong><span>${ex.length} aa${ex.has_pdb ? " • 3D PDB included" : ""}</span>`;
+        b.onclick = () => loadAndRunExample(ex.id);
+        exDiv.appendChild(b);
+      });
+
+      document.getElementById("fasta-file").addEventListener("change", (ev) => {
+        const f = ev.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { document.getElementById("seq-input").value = r.result; };
+        r.readAsText(f);
+      });
+
+      document.getElementById("pdb-upload").addEventListener("change", (ev) => {
+        const f = ev.target.files[0];
+        if (!f) { uploadedPdbText = ""; return; }
+        const r = new FileReader();
+        r.onload = () => {
+          uploadedPdbText = r.result;
+          document.getElementById("pdb-upload-status").textContent = `Loaded 3D PDB: ${f.name}`;
+        };
+        r.readAsText(f);
+      });
+    }
+
+    function updateModelDesc() {
+      const sel = document.getElementById("model-select");
+      const opt = sel.options[sel.selectedIndex];
+      document.getElementById("model-desc").textContent = opt ? opt.dataset.desc : "";
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      document.querySelectorAll(".mode-pane").forEach((p) => { p.style.display = "none"; });
+      document.getElementById("mode-" + mode).style.display = "block";
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("err-box");
+      if (!msg) { box.style.display = "none"; box.textContent = ""; return; }
+      box.textContent = msg;
+      box.style.display = "block";
+    }
+
+    async function loadAndRunExample(exId) {
+      showError("");
+      const exRes = await fetch(`/api/example/${exId}`);
+      const ex = await exRes.json();
+      setMode("sequence");
+      document.getElementById("seq-input").value = ex.fasta;
+      uploadedPdbText = "";
+      document.getElementById("pdb-upload-status").textContent = ex.has_pdb
+        ? `Using bundled benchmark PDB for ${ex.name}.`
+        : "No bundled PDB for WT example (paste/upload PDB or use UniProt ID for AlphaFold 3D).";
+      await executePredict({
+        input_mode: "example",
+        example_id: exId,
+        model_key: document.getElementById("model-select").value,
+        threshold: parseFloat(document.getElementById("thresh-slider").value),
+      });
+    }
+
+    async function runPrediction() {
+      showError("");
+      const payload = {
+        input_mode: currentMode,
+        sequence_text: document.getElementById("seq-input").value,
+        uniprot_id: document.getElementById("uniprot-input").value,
+        pdb_id: document.getElementById("pdb-input").value,
+        chain_id: document.getElementById("pdb-chain").value,
+        pdb_text: uploadedPdbText || "",
+        model_key: document.getElementById("model-select").value,
+        threshold: parseFloat(document.getElementById("thresh-slider").value),
+      };
+      await executePredict(payload);
+    }
+
+    async function executePredict(payload) {
+      const btn = document.getElementById("run-btn");
+      btn.disabled = true;
+      btn.textContent = "Running pLM Inference...";
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Server error");
+        lastResult = data;
+        renderResults(data);
+      } catch (err) {
+        showError(err.message || String(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Predict Cholesterol Hotspots";
+      }
+    }
+
+    function probColor(p) {
+      // smooth white -> amber -> crimson
+      if (p < 0.25) {
+        const t = p / 0.25;
+        const r = Math.round(238 + t * 17);
+        const g = Math.round(243 - t * 15);
+        const b = Math.round(249 - t * 35);
+        return `rgb(${r},${g},${b})`;
+      } else if (p < 0.55) {
+        const t = (p - 0.25) / 0.30;
+        const r = 255;
+        const g = Math.round(228 - t * 92);
+        const b = Math.round(214 - t * 140);
+        return `rgb(${r},${g},${b})`;
+      } else {
+        const t = Math.min(1, (p - 0.55) / 0.40);
+        const r = Math.round(255 - t * 65);
+        const g = Math.round(136 - t * 105);
+        const b = Math.round(74 - t * 44);
+        return `rgb(${r},${g},${b})`;
+      }
+    }
+
+    function renderResults(d) {
+      document.getElementById("empty-panel").style.display = "none";
+      document.getElementById("results-panel").style.display = "block";
+
+      const banner = document.getElementById("note-banner");
+      if (d.known_sites_note) {
+        banner.textContent = d.known_sites_note;
+        banner.style.display = "block";
+      } else {
+        banner.style.display = "none";
+      }
+
+      document.getElementById("kpi-name").textContent = d.name;
+      document.getElementById("kpi-len").textContent = `${d.length} residues • ${d.model_key}`;
+      document.getElementById("kpi-nh").textContent = d.n_predicted_hotspots;
+      document.getElementById("kpi-rate").textContent = `${((100 * d.n_predicted_hotspots) / d.length).toFixed(1)}% at P >= ${d.threshold.toFixed(2)}`;
+      document.getElementById("kpi-peak").textContent = `${d.top_peak.aa}${d.top_peak.pos} (${d.top_peak.prob.toFixed(3)})`;
+      document.getElementById("kpi-peak-sub").textContent = d.top_peak.in_tm ? "Inside predicted TM belt" : "Outside TM hydropathy window";
+      document.getElementById("kpi-tm").textContent = `${d.n_tm_residues} aa`;
+      document.getElementById("kpi-motifs").textContent = `CRAC: ${d.n_crac} • CARC: ${d.n_carc}`;
+
+      renderProfileSVG(d);
+      renderSeqStrip(d);
+      renderTables(d);
+      render3D(d);
+    }
+
+    function renderProfileSVG(d) {
+      const svg = document.getElementById("profile-svg");
+      const W = 920, H = 260, ml = 46, mr = 16, mt = 18, mb = 32;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const n = d.residues.length;
+      const xOf = (pos) => ml + ((pos - 1) / Math.max(1, n - 1)) * pw;
+      const yOf = (val) => mt + (1 - val) * ph;
+
+      let out = `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fbfcfe" stroke="#dde3ed" />`;
+
+      // TM bands
+      d.tm_segments.forEach(([s, e]) => {
+        const x1 = xOf(s), x2 = xOf(e);
+        out += `<rect x="${x1.toFixed(1)}" y="${mt}" width="${Math.max(2, x2 - x1).toFixed(1)}" height="${ph}" fill="rgba(245,196,81,0.22)" />`;
+      });
+
+      // Grid lines
+      [0.0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
+        const y = yOf(v);
+        out += `<line x1="${ml}" y1="${y}" x2="${ml + pw}" y2="${y}" stroke="#ebeff5" stroke-width="1" />`;
+        out += `<text x="${ml - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#5b6980">${v.toFixed(2)}</text>`;
+      });
+
+      // Cutoff line
+      const yt = yOf(d.threshold);
+      out += `<line x1="${ml}" y1="${yt}" x2="${ml + pw}" y2="${yt}" stroke="#c0392b" stroke-dasharray="4,3" stroke-width="1.2" />`;
+
+      // +/- 1 SD band polygon
+      let topPts = [], botPts = [];
+      d.residues.forEach((r) => {
+        const x = xOf(r.pos).toFixed(1);
+        topPts.push(`${x},${yOf(Math.min(1, r.prob + r.std)).toFixed(1)}`);
+        botPts.push(`${x},${yOf(Math.max(0, r.prob - r.std)).toFixed(1)}`);
+      });
+      out += `<polygon points="${topPts.join(" ")} ${botPts.reverse().join(" ")}" fill="rgba(192,57,43,0.18)" />`;
+
+      // Probability line
+      const linePts = d.residues.map((r) => `${xOf(r.pos).toFixed(1)},${yOf(r.prob).toFixed(1)}`).join(" ");
+      out += `<polyline fill="none" stroke="#c0392b" stroke-width="1.7" points="${linePts}" />`;
+
+      // CRAC/CARC markers near bottom
+      d.residues.forEach((r) => {
+        if (r.motif) {
+          out += `<circle cx="${xOf(r.pos).toFixed(1)}" cy="${mt + ph - 4}" r="2.2" fill="#0f4c81" />`;
+        }
+      });
+
+      // Top-5 labels
+      d.top_residues.slice(0, 5).forEach((r) => {
+        const x = xOf(r.pos), y = yOf(r.prob);
+        out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#901b11" stroke="#fff" stroke-width="1" />`;
+        out += `<text x="${x.toFixed(1)}" y="${Math.max(mt + 10, y - 6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162033">${r.aa}${r.pos}</text>`;
+      });
+
+      // X ticks
+      const step = Math.max(20, Math.round(n / 8 / 10) * 10);
+      for (let p = 1; p <= n; p += step) {
+        const x = xOf(p);
+        out += `<line x1="${x}" y1="${mt + ph}" x2="${x}" y2="${mt + ph + 4}" stroke="#8895aa" />`;
+        out += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#5b6980">${p}</text>`;
+      }
+      out += `<text x="${ml + pw / 2}" y="${H - 1}" text-anchor="middle" font-size="10.5" fill="#5b6980">Residue Position</text>`;
+      out += `<line id="svg-hover-line" x1="-10" y1="${mt}" x2="-10" y2="${mt + ph}" stroke="#0f4c81" stroke-width="1" opacity="0" />`;
+
+      svg.innerHTML = out;
+      const tip = document.getElementById("chart-tooltip");
+      const hline = document.getElementById("svg-hover-line");
+      svg.onmousemove = (ev) => {
+        const rect = svg.getBoundingClientRect();
+        const vx = ((ev.clientX - rect.left) / rect.width) * W;
+        const frac = (vx - ml) / pw;
+        if (frac < 0 || frac > 1) { tip.style.display = "none"; hline.setAttribute("opacity", "0"); return; }
+        const idx = Math.min(n - 1, Math.max(0, Math.round(frac * (n - 1))));
+        const r = d.residues[idx];
+        hline.setAttribute("x1", xOf(r.pos));
+        hline.setAttribute("x2", xOf(r.pos));
+        hline.setAttribute("opacity", "0.65");
+        tip.innerHTML = `<strong>${r.aa}${r.pos}</strong> (Rank #${r.rank})<br/>P(Hotspot): <strong>${r.prob.toFixed(4)}</strong> &plusmn; ${r.std.toFixed(3)}<br/>ZS Contrast: ${r.zs_contrast.toFixed(2)} | KD19: ${r.kd_win19.toFixed(2)} (${r.in_tm ? "TM" : "Loop"})${r.motif ? "<br/>Motif: " + r.motif : ""}`;
+        tip.style.left = (ev.clientX + 14) + "px";
+        tip.style.top = (ev.clientY - 22) + "px";
+        tip.style.display = "block";
+      };
+      svg.onmouseleave = () => { tip.style.display = "none"; hline.setAttribute("opacity", "0"); };
+    }
+
+    function renderSeqStrip(d) {
+      const strip = document.getElementById("seq-strip");
+      const tip = document.getElementById("chart-tooltip");
+      strip.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      d.residues.forEach((r) => {
+        const cell = document.createElement("span");
+        cell.className = "aa-cell" + (r.in_tm ? " tm" : "") + (r.motif ? " motif" : "");
+        cell.style.background = probColor(r.prob);
+        cell.style.color = r.prob >= 0.60 ? "#fff" : "#162033";
+        const idxLabel = (r.pos === 1 || r.pos % 10 === 0) ? r.pos : "&nbsp;";
+        cell.innerHTML = `<span class="aa-idx">${idxLabel}</span><span>${r.aa}</span>`;
+        cell.onmouseenter = (ev) => {
+          tip.innerHTML = `<strong>${r.aa}${r.pos}</strong> (Rank #${r.rank}) — P = <strong>${r.prob.toFixed(4)}</strong> &plusmn; ${r.std.toFixed(3)}<br/>${r.in_tm ? "Predicted TM" : "Non-TM"} (KD19=${r.kd_win19.toFixed(2)})${r.motif ? " • " + r.motif : ""}`;
+          tip.style.left = (ev.clientX + 12) + "px";
+          tip.style.top = (ev.clientY - 20) + "px";
+          tip.style.display = "block";
+        };
+        cell.onmouseleave = () => { tip.style.display = "none"; };
+        frag.appendChild(cell);
+      });
+      strip.appendChild(frag);
+    }
+
+    function renderTables(d) {
+      const cb = document.getElementById("cluster-body");
+      cb.innerHTML = "";
+      if (!d.clusters.length) {
+        cb.innerHTML = `<tr><td colspan="6" style="color:var(--muted);text-align:center;">No residues above threshold ${d.threshold.toFixed(2)}.</td></tr>`;
+      } else {
+        d.clusters.forEach((c, i) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${i + 1}</td><td>${c.range} (${c.n_hotspots}aa)</td><td><strong>${c.peak_res}</strong> (${c.peak_prob.toFixed(3)})</td><td>${c.mean_prob.toFixed(3)}</td><td>${Math.round(100 * c.tm_fraction)}%</td><td style="font-family:monospace;font-size:0.74rem;">${c.segment_seq}</td>`;
+          cb.appendChild(tr);
+        });
+      }
+
+      const tb = document.getElementById("top-body");
+      tb.innerHTML = "";
+      d.top_residues.forEach((r) => {
+        const tr = document.createElement("tr");
+        const zone = `<span class="pill ${r.in_tm ? "pill-tm" : "pill-loop"}">${r.in_tm ? "TM" : "Loop"}</span>` + (r.motif ? ` <span class="pill pill-motif">${r.motif}</span>` : "");
+        tr.innerHTML = `<td>#${r.rank}</td><td><strong>${r.aa}${r.pos}</strong></td><td><strong>${r.prob.toFixed(4)}</strong> &plusmn; ${r.std.toFixed(3)}</td><td>${r.zs_contrast.toFixed(2)}</td><td>${r.kd_win19.toFixed(2)}</td><td>${zone}</td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    function render3D(d) {
+      const card = document.getElementById("viewer-card");
+      const dlBtn = document.getElementById("dl-pdb-btn");
+      if (!d.pdb_info || !d.pdb_info.pdb_annotated) {
+        card.style.display = "none";
+        dlBtn.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      dlBtn.style.display = "inline-block";
+      document.getElementById("viewer-meta").textContent =
+        `(Chain ${d.pdb_info.chain_id} • ${d.pdb_info.matched_residues}/${d.pdb_info.pdb_chain_length} residues mapped)`;
+
+      if (typeof $3Dmol === "undefined") {
+        document.getElementById("viewer3d").innerHTML =
+          `<div class="empty-state">3Dmol.js CDN unavailable offline — click "Download B-Factor PDB" above to inspect in PyMOL or ChimeraX.</div>`;
+        return;
+      }
+      const elem = document.getElementById("viewer3d");
+      elem.innerHTML = "";
+      viewer = $3Dmol.createViewer(elem, { backgroundColor: "white" });
+      viewer.addModel(d.pdb_info.pdb_annotated, "pdb");
+      viewer.setStyle({ chain: d.pdb_info.chain_id }, {
+        cartoon: {
+          colorscheme: { prop: "b", gradient: "rwb", min: 85, max: 10 },
+        },
+      });
+      // Highlight top-10 mapped positions as sticks using B-factor >= threshold*100
+      const ch = d.pdb_info.chain_id;
+      viewer.setStyle({ chain: { $ne: ch } }, { cartoon: { color: "#e5e9f0", opacity: 0.45 } });
+      viewer.addStyle({ chain: ch, b: { $gte: Math.max(45, d.threshold * 100) } }, {
+        stick: { colorscheme: { prop: "b", gradient: "rwb", min: 85, max: 10 }, radius: 0.18 },
+      });
+      // Render bound cholesterol ligands if present in crystal PDB
+      viewer.setStyle({ resn: "CLR" }, { stick: { colorscheme: "greenCarbon", radius: 0.25 } });
+      viewer.zoomTo({ chain: ch });
+      viewer.render();
+      showSurface = false;
+    }
+
+    function toggleSurface() {
+      if (!viewer || !lastResult || !lastResult.pdb_info) return;
+      viewer.removeAllSurfaces();
+      showSurface = !showSurface;
+      if (showSurface) {
+        const ch = lastResult.pdb_info.chain_id;
+        viewer.addSurface($3Dmol.SurfaceType.VDW, {
+          opacity: 0.72,
+          colorscheme: { prop: "b", gradient: "rwb", min: 85, max: 10 },
+        }, { chain: ch });
+      }
+      viewer.render();
+    }
+
+    function reset3D() {
+      if (!viewer || !lastResult || !lastResult.pdb_info) return;
+      viewer.zoomTo({ chain: lastResult.pdb_info.chain_id });
+      viewer.render();
+    }
+
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function downloadCSV() {
+      if (!lastResult) return;
+      const lines = ["pos,aa,prob_hotspot,std_folds,rank,zs_contrast,kd_win19,in_tm,motif,is_hotspot"];
+      lastResult.residues.forEach((r) => {
+        lines.push(`${r.pos},${r.aa},${r.prob},${r.std},${r.rank},${r.zs_contrast},${r.kd_win19},${r.in_tm ? 1 : 0},"${r.motif}",${r.is_hotspot ? 1 : 0}`);
+      });
+      triggerDownload(`${lastResult.name}_hotspots.csv`, lines.join("\n"), "text/csv");
+    }
+
+    function downloadJSON() {
+      if (!lastResult) return;
+      const copy = { ...lastResult };
+      if (copy.pdb_info) copy.pdb_info = { ...copy.pdb_info, pdb_annotated: "[omitted; use Download PDB]" };
+      triggerDownload(`${lastResult.name}_hotspots.json`, JSON.stringify(copy, null, 2), "application/json");
+    }
+
+    function downloadPDB() {
+      if (!lastResult || !lastResult.pdb_info) return;
+      triggerDownload(`${lastResult.name}_hotspots_bfactor.pdb`, lastResult.pdb_info.pdb_annotated, "chemical/x-pdb");
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
