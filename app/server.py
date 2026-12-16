@@ -21,7 +21,11 @@ from app.predictor import (
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(ROOT_DIR, "static")
 
-app = FastAPI(title="CholHotspot-pLM Web App", version="1.0.0")
+app = FastAPI(
+    title="CHASER — CHolesterol Affinity Site Estimation from Representations",
+    description="Sequence-only cholesterol-binding hotspot predictor across 6 protein language model families.",
+    version="1.0.0",
+)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 ENGINE = HotspotEngine()
@@ -47,13 +51,15 @@ def index():
 
 @app.get("/api/meta")
 def api_meta():
+    from app.predictor import MOD_DIR
     models = []
     for k, v in MODEL_SPECS.items():
-        models.append({
-            "key": k,
-            "label": v["label"],
-            "description": v["description"],
-        })
+        if os.path.exists(os.path.join(MOD_DIR, v["ckpt"])):
+            models.append({
+                "key": k,
+                "label": v["label"],
+                "description": v["description"],
+            })
     examples = []
     for eid, ex in EXAMPLES.items():
         examples.append({

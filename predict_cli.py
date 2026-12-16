@@ -16,7 +16,7 @@ from app.predictor import MODEL_SPECS, HotspotEngine, map_scores_to_pdb, parse_f
 
 def main():
     ap = argparse.ArgumentParser(
-        description="CholHotspot-pLM: Sequence-only prediction of cholesterol-binding hotspots"
+        description="CHASER (CHolesterol Affinity Site Estimation from Representations): Sequence-only prediction of cholesterol-binding hotspots"
     )
     ap.add_argument("fasta", help="Input FASTA file (single or multi-sequence)")
     ap.add_argument("-o", "--output", default="chol_hotspots.csv", help="Output CSV path (default: chol_hotspots.csv)")

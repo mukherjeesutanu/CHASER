@@ -1,1 +1,1 @@
-"""CholHotspot-pLM: User-friendly web app and CLI for cholesterol-binding hotspot prediction."""
+"""CHASER (CHolesterol Affinity Site Estimation from Representations): Web App and CLI."""

@@ -1,11 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1.9cm]{geometry}
+\usepackage[margin=1.55cm]{geometry}
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{booktabs}
-\setlength{\parskip}{0.45em}
+\setlength{\parskip}{0.4em}
 \setlength{\parindent}{0pt}
 \sloppy
 \usepackage{hyperref}
@@ -52,7 +52,7 @@ We present a comprehensive six-model evaluation---spanning ESM-2 (8M, 150M, 650M
   \item \textbf{Wild-type immunity, complex-grouped cross-topology transfer, and exploratory attention:} Full-sequence WT GPCR accuracy spans $0.9043$--$0.9275$ across 35 deduplicated receptors ($0.8798$--$0.9065$ mapped domain), generalizes across a PDB-complex-grouped panel of 19 strictly non-GPCR multi-pass TM proteins ($\text{ROC-AUC} = 0.7781$, ESMC-6B), and resolves \texttt{CHOL1}/\texttt{CHOL3} sterol grooves in a qualitative two-site OOD case study on human SERT (\texttt{7LIA}/\texttt{5I6X}, including an ablation excluding $50.6\%$-ID \textit{Drosophila} DAT), with late-layer specialized attention heads surviving TM-matched node permutation and head-FWER multiplicity correction on SERT ($p_{\mathrm{FWER}} < 0.001$ in Ankh-Large).
 \end{enumerate}
 
-All datasets, reproducible Python scripts, dependency specifications (\texttt{requirements.txt}), MIT license, Supporting Information tables, and publication figures are provided. This manuscript represents original work not published or under consideration elsewhere, and all authors have approved its submission. No conflicts of interest exist between the authors and the suggested reviewers below.
+All datasets, reproducible Python scripts, the \textbf{CHASER} (\textit{CHolesterol Affinity Site Estimation from Representations}) web GUI, CLI, and Hugging Face Spaces Docker deployment files, dependency specifications (\texttt{requirements.txt}), MIT license, Supporting Information tables, and publication figures are provided. We also explicitly position CHASER relative to existing 3D graph-based crystal classifiers (CholBindNet), general sequence lipid predictors (PLiCat), and physics-based MD protocols (CHAMP, PyLipID, MemProtMD). This manuscript represents original work not published or under consideration elsewhere, and all authors have approved its submission. No conflicts of interest exist between the authors and the suggested reviewers below.
 
 \subsection*{Suggested Reviewers}
 \begin{enumerate}

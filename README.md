@@ -1,6 +1,6 @@
-# Cholesterol-Binding Hotspot Prediction from Sequence with ESM-2, ProtT5-XL, Ankh-Large, and ESMC-6B
+# CHASER — CHolesterol Affinity Site Estimation from Representations
 
-Complete benchmark across **6 protein language models** (`ESM-2 8M`, `ESM-2 150M`, `ESM-2 650M`, `ProtT5-XL`, `Ankh-Large`, and `ESMC-6B`) evaluated against the **CHAMP** protocol (*J. Chem. Inf. Model.* 2026, `66(19):12667`), `GPCRCholesterolAtlas`, crystallographic `CB1`/`SERT` sterol structures (`5.0 Å` heavy-atom cutoff), 35 deduplicated WT UniProt GPCRs, and a PDB-complex-grouped panel of 23 non-Class-A TM proteins (19 strictly non-GPCR, `>= 3` TM helices, `<40%` identity).
+**CHASER** (*CHolesterol Affinity Site Estimation from Representations*) is an open-source multi-model CLI and interactive web server for sequence-only prediction of membrane cholesterol-binding hotspots across **6 protein language models** (`ESM-2 8M`, `ESM-2 150M`, `ESM-2 650M`, `ProtT5-XL`, `Ankh-Large`, and `ESMC-6B`), benchmarked against **CHAMP** (*J. Chem. Inf. Model.* 2026, `66(19):12667`), `GPCRCholesterolAtlas`, crystallographic `CB1`/`SERT` sterol structures (`5.0 Å` heavy-atom cutoff), 35 deduplicated WT UniProt GPCRs, and a PDB-complex-grouped panel of 23 non-Class-A TM proteins (19 strictly non-GPCR, `>= 3` TM helices, `<40%` identity).
 
 ---
 
@@ -71,13 +71,12 @@ No SERT winner is bolded because the 17 crystallographic positives collapse to o
 
 ---
 
-## Interactive Web App & CLI
+## CHASER Interactive Web App, CLI & Hugging Face Spaces
 
-1. **Train/build lightweight PyTorch inference ensembles** (already prebuilt locally in `models/`, reproducible anytime in ~6 min on CPU):
-   ```bash
-   python3 app/train_inference_bundle.py
-   ```
-2. **Launch the Web App GUI** (`http://127.0.0.1:7860`, interactive profile plot, sequence strip, clusters/residues table, CSV/JSON/PDB export, and optional `3Dmol.js` structure viewer):
+1. **Prebuilt 5-fold ensembles across ALL 6 pLM families** (stored in `models/*.pt`; reproducible via `app/train_inference_bundle.py` and `app/train_extra_models.py`):
+   - `esm2_150m_ft_top2.pt` (Recommended CPU/HF default, 5-fold OOF AUC `0.9108`)
+   - `ankh_large_mlp.pt` (`0.9000`), `prott5_xl_mlp.pt` (`0.9016`), `esm2_650m_mlp.pt` (`0.8805`), `esm2_150m_joint_mlp.pt` (GPCR+Non-GPCR), `esm2_150m_mlp.pt` (`0.8935`), `esm2_8m_mlp.pt` (`0.8891`), and `esmc_6b_mlp.pt` (`0.8834`, 24+ GB RAM/GPU).
+2. **Launch the CHASER Web App GUI** (`http://127.0.0.1:7860`):
    ```bash
    python3 launch_app.py --open
    ```
@@ -85,6 +84,23 @@ No SERT winner is bolded because the 17 crystallographic positives collapse to o
    ```bash
    python3 predict_cli.py my_proteins.fasta -o hotspots.csv --model esm2_150m_ft_top2
    ```
+4. **Deploy to Hugging Face Spaces (Docker SDK, port 7860, single-backbone memory management):**
+   ```bash
+   hf auth login
+   python3 deploy_hf_space.py --repo <your-hf-username>/chaser
+   ```
+
+---
+
+## Comparison with CholBindNet & Other Cholesterol-Binding Tools
+
+| Tool | Input | Labels / Ground Truth | Architecture | Niche & Limitations vs. CHASER |
+|---|---|---|---|---|
+| **CHASER** (This Work) | **1D Sequence** | **CHAMP CG-MD + Xtal CLR** | **6 pLMs (Zero-shot, MLP, Top-2 FT)** | **Structure-free `<1s`/seq; beats 35-feat 3D env inside `LF-TM`; predicts WT & MD persistence** |
+| **CholBindNet** (2026) | 3D PDB | `>800` PDB Xtal CLR (`<= 5 A`) | 3D-CNN + GNN/GCN/GAT + PU learning | Atom-level 3D interpretability; requires solved/modeled 3D PDB; trained on static Xtal only |
+| **PLiCat** (2025) | 1D Sequence | 8 general lipid classes | `ESMC-300M` + BERT | Broad multi-lipid typing & residue attribution; not falsified on kinetic MD vs. 3D `LF-TM` |
+| **CHAMP / PyLipID / MemProtMD** | 3D PDB | Martini 3 / physical force field | Coarse-grained MD simulation | Physics-based binding kinetics; requires 3D structure + hours–days MD compute |
+| **CRAC / CARC / CCM** | 1D Seq / 3D | Unparameterized motif | Regex / triad matching | Near-random on CHAMP/Atlas (`0.4676` ROC-AUC); misses `>90%` dynamic sites |
 
 ---
 

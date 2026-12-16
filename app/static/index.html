@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CholHotspot-pLM — Sequence-Only Cholesterol Binding Hotspot Predictor</title>
+  <title>CHASER — CHolesterol Affinity Site Estimation from Representations</title>
   <script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
   <style>
     :root {
@@ -343,13 +343,13 @@
 <body>
   <header>
     <div>
-      <h1>CholHotspot-pLM</h1>
-      <p>Sequence-Only Prediction of Cholesterol-Binding Hotspots Using Protein Language Models</p>
+      <h1>CHASER</h1>
+      <p><strong>CH</strong>olesterol <strong>A</strong>ffinity <strong>S</strong>ite <strong>E</strong>stimation from <strong>R</strong>epresentations &mdash; All 6 pLM Families</p>
     </div>
     <div class="badge-row">
       <span class="hdr-badge">GPCRCholesterolAtlas &amp; CHAMP Validated</span>
-      <span class="hdr-badge">5-Fold Superfamily-Out Ensemble</span>
-      <span class="hdr-badge">CPU Fast Mode (&lt;1s / seq)</span>
+      <span class="hdr-badge">5-Fold Superfamily-Out Ensembles</span>
+      <span class="hdr-badge">Fast Sequence-Only / 3D B-Factor Overlay</span>
     </div>
   </header>
 
@@ -527,6 +527,22 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="card">
+        <h2>How CHASER Compares to CholBindNet &amp; Other Tools</h2>
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Input</th><th>Supervision</th><th>Engine</th><th>Speed</th><th>Niche / Distinction</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CHASER</strong> (This Tool)</td><td>1D Sequence</td><td>CHAMP CG-MD + Xtal CLR</td><td>6 pLMs (Zero-shot, MLP, Top-2 FT)</td><td>&lt;1s/seq</td><td>Structure-free; outperforms 35-feat 3D env. in LF-TM; predicts WT &amp; MD kinetics</td></tr>
+            <tr><td><strong>CholBindNet</strong> (2026)</td><td>3D PDB</td><td>&gt;800 Xtal CLR (&le;5&thinsp;&Aring;)</td><td>3D-CNN + GNN/GCN/GAT + PU learning</td><td>Seconds</td><td>Atom-level 3D graph interpretability; requires solved/modeled 3D PDB</td></tr>
+            <tr><td><strong>PLiCat</strong> (2025)</td><td>1D Sequence</td><td>8 general lipid classes</td><td>ESMC-300M + BERT</td><td>Seconds</td><td>General multi-lipid typing &amp; variant attribution; not MD-persistence calibrated</td></tr>
+            <tr><td><strong>CHAMP / PyLipID / MemProtMD</strong></td><td>3D PDB</td><td>Physics force field (Martini 3)</td><td>Coarse-grained MD kinetics</td><td>Hours&ndash;Days</td><td>Physics ground truth; requires 3D coords, membrane setup &amp; MD runtime</td></tr>
+            <tr><td><strong>CRAC / CARC / CCM</strong></td><td>1D Seq / 3D</td><td>Unparameterized consensus motif</td><td>Regex / triad matching</td><td>&lt;0.01s</td><td>Near-random against CHAMP/Atlas (ROC-AUC 0.4676); misses &gt;90% dynamic sites</td></tr>
+          </tbody>
+        </table>
       </div>
     </main>
   </div>

@@ -1,5 +1,7 @@
 """Production sequence-only & 3D-mapped cholesterol hotspot inference engine."""
 
+import gc
+import glob
 import json
 import os
 import re
@@ -12,11 +14,11 @@ import numpy as np
 import requests
 import torch
 import torch.nn as nn
-from transformers import EsmModel, EsmTokenizer
+from transformers import AutoTokenizer, EsmModel, EsmTokenizer, T5EncoderModel, T5Tokenizer
 
 from app.train_inference_bundle import FrozenMLPHead, Top2Adapter
 
-ROOT = "/home/sutanu/projects/chol-hotspot-plm"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOD_DIR = os.path.join(ROOT, "models")
 DATA_DIR = os.path.join(ROOT, "data")
 OUT_DIR = os.path.join(ROOT, "outputs")
@@ -39,28 +41,60 @@ CARC_RE = re.compile(r"(?=([RK].{1,5}[YF].{1,5}[LV]))")
 
 MODEL_SPECS = {
     "esm2_150m_ft_top2": {
-        "label": "ESM-2 150M Finetuned (Top-2, 5-Fold Ensemble) — Recommended",
+        "family": "esm",
+        "label": "ESM-2 150M Finetuned (Top-2, 5-Fold Ensemble) — Recommended [~600 MB]",
         "ckpt": "esm2_150m_ft_top2.pt",
         "base": "facebook/esm2_t30_150M_UR50D",
-        "description": "Best GPCR & general TM balance (5-fold Superfamily-Out Top-2 blocks; Atlas ROC-AUC ~0.905).",
+        "description": "Fast CPU/GPU default: 5-fold Superfamily-Out Top-2 blocks (Atlas OOF ROC-AUC ~0.911).",
+    },
+    "ankh_large_mlp": {
+        "family": "ankh",
+        "label": "Ankh-Large (1.2B Encoder, 5-Fold MLP) [16+ GB RAM / GPU]",
+        "ckpt": "ankh_large_mlp.pt",
+        "base": "ElnaggarLab/ankh-large",
+        "description": "Top-performing span-denoising architecture in benchmark (heavy CPU / fast T4 GPU).",
+    },
+    "prott5_xl_mlp": {
+        "family": "prott5",
+        "label": "ProtT5-XL (1.2B Encoder, 5-Fold MLP) [16+ GB RAM / GPU]",
+        "ckpt": "prott5_xl_mlp.pt",
+        "base": "Rostlab/prot_t5_xl_half_uniref50-enc",
+        "description": "Rostlab ProtT5-XL UniRef50 encoder (strongest zero-shot contrast + GPCR generalization).",
+    },
+    "esm2_650m_mlp": {
+        "family": "esm",
+        "label": "ESM-2 650M (5-Fold MLP Ensemble) [16 GB RAM / GPU]",
+        "ckpt": "esm2_650m_mlp.pt",
+        "base": "facebook/esm2_t33_650M_UR50D",
+        "description": "33-layer Evolutionary Scale encoder (strong CB1 crystal & LF-TM sensitivity).",
     },
     "esm2_150m_joint_mlp": {
-        "label": "ESM-2 150M Joint GPCR + Non-GPCR (5-Fold MLP Ensemble)",
+        "family": "esm",
+        "label": "ESM-2 150M Joint GPCR + Non-GPCR (5-Fold MLP) [~600 MB]",
         "ckpt": "esm2_150m_joint_mlp.pt",
         "base": "facebook/esm2_t30_150M_UR50D",
         "description": "Trained jointly on 55 Class A GPCRs + 23 non-Class-A TM proteins (transporters, channels).",
     },
     "esm2_150m_mlp": {
-        "label": "ESM-2 150M Frozen Probe (5-Fold MLP Ensemble)",
+        "family": "esm",
+        "label": "ESM-2 150M Frozen Probe (5-Fold MLP Ensemble) [~600 MB]",
         "ckpt": "esm2_150m_mlp.pt",
         "base": "facebook/esm2_t30_150M_UR50D",
-        "description": "Fast frozen-backbone probe trained on 55 Class A GPCRs (Atlas ROC-AUC 0.8926).",
+        "description": "Fast frozen-backbone probe trained on 55 Class A GPCRs (Atlas OOF ROC-AUC 0.8935).",
     },
     "esm2_8m_mlp": {
-        "label": "ESM-2 8M Ultra-Fast CPU (5-Fold MLP Ensemble)",
+        "family": "esm",
+        "label": "ESM-2 8M Ultra-Fast CPU (5-Fold MLP) [~30 MB]",
         "ckpt": "esm2_8m_mlp.pt",
         "base": "facebook/esm2_t6_8M_UR50D",
-        "description": "Lightweight 6-layer model for ultra-fast batch screening on CPU.",
+        "description": "Lightweight 6-layer model for sub-second screening on any laptop.",
+    },
+    "esmc_6b_mlp": {
+        "family": "esmc",
+        "label": "ESMC-6B (6B EvolutionaryScale, 5-Fold MLP) [Requires 24+ GB RAM/GPU]",
+        "ckpt": "esmc_6b_mlp.pt",
+        "base": "EvolutionaryScale/esmc-6b",
+        "description": "6-billion-parameter ESM Cambrian model (best strict non-GPCR transfer; needs >=24 GB RAM/VRAM).",
     },
 }
 
@@ -249,31 +283,111 @@ class HotspotEngine:
         self._base_models = {}
         self._ckpts = {}
         self._ft_adapters = {}
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    def _get_base(self, base_id: str):
+    def _evict_other_backbones(self, keep_id: str):
+        # Keep at most 1 heavy backbone in RAM/VRAM to prevent OOM on 16 GB HF Spaces
+        stale = [k for k in self._base_models if k != keep_id]
+        for k in stale:
+            del self._base_models[k]
+        if stale:
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
+    def _load_esmc(self, base_id: str):
+        try:
+            from esm.models.esmc import ESMC
+            from esm.tokenization import get_esmc_model_tokenizers
+            from safetensors.torch import load_file
+        except Exception as e:
+            raise RuntimeError(f"ESMC-6B requires `esm` and `safetensors` packages: {e}")
+        # Prefer local cached biohub snapshot if present, otherwise EvolutionaryScale/esmc-6b
+        snaps = glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--biohub--ESMC-6B/snapshots/*"))
+        if not snaps:
+            snaps = glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--EvolutionaryScale--esmc-6b/snapshots/*"))
+        if snaps and os.path.exists(f"{snaps[0]}/model.safetensors.index.json"):
+            snap = snaps[0]
+            idx = json.load(open(f"{snap}/model.safetensors.index.json"))
+
+            def remap(k):
+                if k.endswith("._extra_state"):
+                    return None
+                nk = k[5:] if k.startswith("esmc.") else k
+                if nk.startswith("lm_head."):
+                    nk = "sequence_head." + nk[len("lm_head."):]
+                nk = nk.replace(".attn.layernorm_qkv.layer_norm_", ".attn.layernorm_qkv.0.")
+                nk = nk.replace(".attn.layernorm_qkv.weight", ".attn.layernorm_qkv.1.weight")
+                nk = nk.replace(".ffn.layer_norm_", ".ffn.0.")
+                nk = nk.replace(".ffn.fc1_weight", ".ffn.1.weight")
+                nk = nk.replace(".ffn.fc2_weight", ".ffn.3.weight")
+                return nk
+
+            sd = {}
+            for fn in sorted(set(idx["weight_map"].values())):
+                for k, v in load_file(f"{snap}/{fn}", device="cpu").items():
+                    nk = remap(k)
+                    if nk is not None:
+                        sd[nk] = v
+            tok = get_esmc_model_tokenizers()
+            mod = ESMC(d_model=2560, n_heads=40, n_layers=80, tokenizer=tok, use_flash_attn=False)
+            mod.load_state_dict(sd, strict=True)
+        else:
+            mod = ESMC.from_pretrained("esmc_6b")
+            tok = mod.tokenizer
+        dtype = torch.bfloat16 if self.device == "cuda" else torch.float32
+        mod = mod.to(device=self.device, dtype=dtype).eval()
+        return tok, mod
+
+    def _get_base(self, base_id: str, family: str):
+        self._evict_other_backbones(base_id)
         if base_id not in self._base_models:
-            try:
-                tok = EsmTokenizer.from_pretrained(base_id, local_files_only=True)
-                mod = EsmModel.from_pretrained(base_id, local_files_only=True).eval()
-            except Exception:
-                tok = EsmTokenizer.from_pretrained(base_id)
-                mod = EsmModel.from_pretrained(base_id).eval()
-            self._base_models[base_id] = (tok, mod)
+            if family == "esmc":
+                self._base_models[base_id] = self._load_esmc(base_id)
+            elif family == "prott5":
+                dtype = torch.float16 if self.device == "cuda" else torch.float32
+                try:
+                    tok = T5Tokenizer.from_pretrained(base_id, do_lower_case=False, local_files_only=True)
+                    mod = T5EncoderModel.from_pretrained(base_id, torch_dtype=dtype, local_files_only=True)
+                except Exception:
+                    tok = T5Tokenizer.from_pretrained(base_id, do_lower_case=False)
+                    mod = T5EncoderModel.from_pretrained(base_id, torch_dtype=dtype)
+                self._base_models[base_id] = (tok, mod.to(self.device).eval())
+            elif family == "ankh":
+                dtype = torch.float16 if self.device == "cuda" else torch.float32
+                try:
+                    tok = AutoTokenizer.from_pretrained(base_id, local_files_only=True)
+                    mod = T5EncoderModel.from_pretrained(base_id, torch_dtype=dtype, local_files_only=True)
+                except Exception:
+                    tok = AutoTokenizer.from_pretrained(base_id)
+                    mod = T5EncoderModel.from_pretrained(base_id, torch_dtype=dtype)
+                self._base_models[base_id] = (tok, mod.to(self.device).eval())
+            else:
+                dtype = torch.float16 if (self.device == "cuda" and "650M" in base_id) else torch.float32
+                try:
+                    tok = EsmTokenizer.from_pretrained(base_id, local_files_only=True)
+                    mod = EsmModel.from_pretrained(base_id, torch_dtype=dtype, local_files_only=True)
+                except Exception:
+                    tok = EsmTokenizer.from_pretrained(base_id)
+                    mod = EsmModel.from_pretrained(base_id, torch_dtype=dtype)
+                self._base_models[base_id] = (tok, mod.to(self.device).eval())
         return self._base_models[base_id]
 
     def _get_ckpt(self, model_key: str):
         if model_key not in self._ckpts:
             spec = MODEL_SPECS[model_key]
             path = os.path.join(MOD_DIR, spec["ckpt"])
+            if not os.path.exists(path):
+                raise FileNotFoundError(f"Checkpoint not found for '{model_key}': {path}")
             ckpt = torch.load(path, map_location="cpu", weights_only=False)
             self._ckpts[model_key] = ckpt
             if ckpt["kind"] == "ft_top2_5fold":
-                _, mod = self._get_base(spec["base"])
+                _, mod = self._get_base(spec["base"], spec["family"])
                 adapters = []
                 for sd in ckpt["folds"]:
                     ad = Top2Adapter(mod, start_layer=ckpt["start_layer"])
-                    ad.load_state_dict(sd)
-                    ad.eval()
+                    ad.load_state_dict({k: v.float() for k, v in sd.items()})
+                    ad.to(self.device).eval()
                     adapters.append(ad)
                 self._ft_adapters[model_key] = adapters
         return self._ckpts[model_key]
@@ -299,10 +413,12 @@ class HotspotEngine:
         n = len(seq)
         with self._lock:
             spec = MODEL_SPECS[model_key]
-            tok, base_mod = self._get_base(spec["base"])
+            family = spec["family"]
             ckpt = self._get_ckpt(model_key)
+            tok, base_mod = self._get_base(spec["base"], family)
 
-            chunks = self._window_chunks(n, max_len=1000, overlap=200)
+            max_win = 1000 if family == "esm" else 1400
+            chunks = self._window_chunks(n, max_len=max_win, overlap=200)
             n_folds = len(ckpt["folds"])
             fold_acc = np.zeros((n_folds, n), dtype=np.float64)
             zs_acc = np.zeros(n, dtype=np.float64)
@@ -315,10 +431,7 @@ class HotspotEngine:
                 for c_start, c_end in chunks:
                     sub = seq[c_start:c_end]
                     clen = len(sub)
-                    inp = tok(sub, return_tensors="pt")
-                    B, L = inp["input_ids"].shape
 
-                    # Cosine weight taper inside overlapping chunks
                     w = np.ones(clen, dtype=np.float64)
                     if len(chunks) > 1:
                         ramp = min(100, clen // 4)
@@ -328,6 +441,8 @@ class HotspotEngine:
                             w[-ramp:] = np.linspace(1.0, 0.05, ramp)
 
                     if ckpt["kind"] == "ft_top2_5fold":
+                        inp = {k: v.to(self.device) for k, v in tok(sub, return_tensors="pt").items()}
+                        B, L = inp["input_ids"].shape
                         start_layer = ckpt["start_layer"]
                         h = base_mod.embeddings(inp["input_ids"])
                         ext_m = base_mod.get_extended_attention_mask(inp["attention_mask"], (B, L))
@@ -336,24 +451,36 @@ class HotspotEngine:
                             h = out[0] if isinstance(out, tuple) else out
                         for fi, ad in enumerate(self._ft_adapters[model_key]):
                             logits = ad(h.clone(), ext_m)[0, 1:1 + clen]
-                            pr = torch.sigmoid(logits).numpy()
+                            pr = torch.sigmoid(logits).detach().cpu().numpy()
                             fold_acc[fi, c_start:c_end] += pr * w
 
-                        # Zero-shot embedding from last layer of frozen base for comparison track
                         h_zs = h.clone()
                         for li in range(start_layer, len(base_mod.encoder.layer)):
                             out = base_mod.encoder.layer[li](h_zs, attention_mask=ext_m)
                             h_zs = out[0] if isinstance(out, tuple) else out
                         if base_mod.encoder.emb_layer_norm_after is not None:
                             h_zs = base_mod.encoder.emb_layer_norm_after(h_zs)
-                        emb = h_zs[0, 1:1 + clen]
+                        emb = h_zs[0, 1:1 + clen].float().cpu()
                     else:
-                        emb = base_mod(**inp).last_hidden_state[0, 1:1 + clen]
+                        if family == "prott5":
+                            enc = {k: v.to(self.device) for k, v in tok(" ".join(list(sub)), return_tensors="pt").items()}
+                            emb = base_mod(**enc).last_hidden_state[0, :clen].float().cpu()
+                        elif family == "ankh":
+                            enc = {k: v.to(self.device) for k, v in tok(sub, return_tensors="pt").items()}
+                            emb = base_mod(**enc).last_hidden_state[0, :clen].float().cpu()
+                        elif family == "esmc":
+                            ids = tok.encode(sub)
+                            out = base_mod(torch.tensor([ids], dtype=torch.long, device=self.device))
+                            emb = out.embeddings[0, 1:1 + clen].float().cpu()
+                        else:
+                            enc = {k: v.to(self.device) for k, v in tok(sub, return_tensors="pt").items()}
+                            emb = base_mod(**enc).last_hidden_state[0, 1:1 + clen].float().cpu()
+
                         emb_np = emb.numpy().astype(np.float32)
                         for fi, fb in enumerate(ckpt["folds"]):
                             Xs = ((emb_np - fb["mean"]) / fb["std"]).astype(np.float32)
                             m = FrozenMLPHead(Xs.shape[1], hidden=ckpt.get("mlp_hidden", 128), dropout=0.35)
-                            m.load_state_dict(fb["state_dict"])
+                            m.load_state_dict({k: v.float() for k, v in fb["state_dict"].items()})
                             m.eval()
                             pr = torch.sigmoid(m(torch.from_numpy(Xs))).numpy()
                             fold_acc[fi, c_start:c_end] += pr * w
