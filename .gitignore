@@ -4,7 +4,13 @@ __pycache__/
 *.egg-info/
 
 # Raw PDB/structure downloads, large regenerable embedding caches & trained .pt checkpoints
-data/
+data/*
+!data/champ_7fee/
+data/champ_7fee/*
+!data/champ_7fee/7fee_fixed.pdb
+!data/sert/
+data/sert/*
+!data/sert/7LIA.pdb
 outputs/embeddings/
 models/
 

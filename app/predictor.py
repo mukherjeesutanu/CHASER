@@ -286,7 +286,7 @@ class HotspotEngine:
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
     def _evict_other_backbones(self, keep_id: str):
-        # Keep at most 1 heavy backbone in RAM/VRAM to prevent OOM on 16 GB HF Spaces
+        # Keep at most 1 heavy backbone in RAM/VRAM to prevent OOM on 16 GB laptops
         stale = [k for k in self._base_models if k != keep_id]
         for k in stale:
             del self._base_models[k]

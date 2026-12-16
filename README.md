@@ -71,10 +71,14 @@ No SERT winner is bolded because the 17 crystallographic positives collapse to o
 
 ---
 
-## CHASER Interactive Web App, CLI & Hugging Face Spaces
+## CHASER Interactive Web App, CLI & Pretrained Weights
 
-1. **Prebuilt 5-fold ensembles across ALL 6 pLM families** (stored in `models/*.pt`; reproducible via `app/train_inference_bundle.py` and `app/train_extra_models.py`):
-   - `esm2_150m_ft_top2.pt` (Recommended CPU/HF default, 5-fold OOF AUC `0.9108`)
+1. **Download prebuilt 5-fold ensembles across ALL 6 pLM families** (stored in `models/*.pt`; hosted via [GitHub Releases `v1.0.0`](https://github.com/mukherjeesutanu/CHASER/releases/tag/v1.0.0), or reproducible via `app/train_inference_bundle.py` and `app/train_extra_models.py`):
+   ```bash
+   python3 download_models.py          # downloads recommended default (esm2_150m_ft_top2.pt, 190 MB)
+   python3 download_models.py --all    # downloads all 8 model ensembles across all 6 pLMs
+   ```
+   - `esm2_150m_ft_top2.pt` (Recommended CPU laptop default, 5-fold OOF AUC `0.9108`)
    - `ankh_large_mlp.pt` (`0.9000`), `prott5_xl_mlp.pt` (`0.9016`), `esm2_650m_mlp.pt` (`0.8805`), `esm2_150m_joint_mlp.pt` (GPCR+Non-GPCR), `esm2_150m_mlp.pt` (`0.8935`), `esm2_8m_mlp.pt` (`0.8891`), and `esmc_6b_mlp.pt` (`0.8834`, 24+ GB RAM/GPU).
 2. **Launch the CHASER Web App GUI** (`http://127.0.0.1:7860`):
    ```bash
@@ -84,10 +88,10 @@ No SERT winner is bolded because the 17 crystallographic positives collapse to o
    ```bash
    python3 predict_cli.py my_proteins.fasta -o hotspots.csv --model esm2_150m_ft_top2
    ```
-4. **Deploy to Hugging Face Spaces (Docker SDK, port 7860, single-backbone memory management):**
+4. **Optional local Docker container**:
    ```bash
-   hf auth login
-   python3 deploy_hf_space.py --repo <your-hf-username>/chaser
+   docker build -t chaser .
+   docker run --rm -p 7860:7860 chaser
    ```
 
 ---
