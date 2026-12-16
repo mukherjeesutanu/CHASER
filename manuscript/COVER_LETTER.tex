@@ -34,13 +34,13 @@ Michigan State University, East Lansing, Michigan, USA
 
 \vspace{1em}
 \noindent
-\textbf{Subject:} Submission of Manuscript ``Sequence-Only Prediction of Cholesterol-Binding Hotspots Using Protein Language Models Surpasses 3D Surface Geometry Baselines'' for consideration as an Article in \textit{Journal of Chemical Information and Modeling}
+\textbf{Subject:} Submission of Manuscript ``CHASER: Protein Language Model-based Cholesterol Hotspot Prediction Matching Coarse-Grained MD Residence Kinetics'' for consideration as an Article in \textit{Journal of Chemical Information and Modeling}
 
 \vspace{1em}
 \noindent
 Dear Prof. Merz,
 
-We are pleased to submit our manuscript entitled \textbf{``Sequence-Only Prediction of Cholesterol-Binding Hotspots Using Protein Language Models Surpasses 3D Surface Geometry Baselines''} by Sutanu Mukhopadhyay and Suman Chakrabarty for consideration for publication as a full Article in \textit{Journal of Chemical Information and Modeling}.
+We are pleased to submit our manuscript entitled \textbf{``CHASER: Protein Language Model-based Cholesterol Hotspot Prediction Matching Coarse-Grained MD Residence Kinetics''} by Sutanu Mukhopadhyay and Suman Chakrabarty for consideration for publication as a full Article in \textit{Journal of Chemical Information and Modeling}.
 
 Two recent studies in \textit{JCIM} motivated this investigation: (1) Sotillo-N\'u\~nez et al.\ (\textit{J. Chem. Inf. Model.} 2026, 66, 12667--12681), who introduced the coarse-grained MD-based Cholesterol Hot Spot Automated Mapping Protocol (CHAMP) and \textit{GPCRCholesterolAtlas}, and (2) Sargsyan (\textit{J. Chem. Inf. Model.} 2026, 66, 3363--3367), who demonstrated that protein language model (pLM) embeddings and attention heads encode binding-site chemistry directly from sequence. Predicting membrane cholesterol hotspots directly from primary amino acid sequence is substantially harder than short-range metal coordination because canonical linear patterns (\textit{CRAC}/\textit{CARC}) perform near-randomly ($\text{ROC-AUC} = 0.4676$) and lipid-facing sterol grooves lack conserved catalytic triads.
 
@@ -52,7 +52,7 @@ We present a comprehensive six-model evaluation---spanning ESM-2 (8M, 150M, 650M
   \item \textbf{Wild-type immunity, complex-grouped cross-topology transfer, and exploratory attention:} Full-sequence WT GPCR accuracy spans $0.9043$--$0.9275$ across 35 deduplicated receptors ($0.8798$--$0.9065$ mapped domain), generalizes across a PDB-complex-grouped panel of 19 strictly non-GPCR multi-pass TM proteins ($\text{ROC-AUC} = 0.7781$, ESMC-6B), and resolves \texttt{CHOL1}/\texttt{CHOL3} sterol grooves in a qualitative two-site OOD case study on human SERT (\texttt{7LIA}/\texttt{5I6X}, including an ablation excluding $50.6\%$-ID \textit{Drosophila} DAT), with late-layer specialized attention heads surviving TM-matched node permutation and head-FWER multiplicity correction on SERT ($p_{\mathrm{FWER}} < 0.001$ in Ankh-Large).
 \end{enumerate}
 
-All datasets, reproducible Python scripts, the \textbf{CHASER} (\textit{CHolesterol Affinity Site Estimation from Representations}) web GUI, CLI, and Hugging Face Spaces Docker deployment files, dependency specifications (\texttt{requirements.txt}), MIT license, Supporting Information tables, and publication figures are provided. We also explicitly position CHASER relative to existing 3D graph-based crystal classifiers (CholBindNet), general sequence lipid predictors (PLiCat), and physics-based MD protocols (CHAMP, PyLipID, MemProtMD). This manuscript represents original work not published or under consideration elsewhere, and all authors have approved its submission. No conflicts of interest exist between the authors and the suggested reviewers below.
+All datasets, reproducible Python scripts, the \textbf{CHASER} (\textit{CHolesterol Affinity Site Estimation from Representations}) web GUI, CLI, and Hugging Face Spaces Docker deployment files, dependency specifications (\texttt{requirements.txt}), MIT license, Supporting Information tables, and publication figures are provided. We also provide a direct head-to-head evaluation against all 750 public \textit{CholBindNet} weights and \textit{fpocket} alongside comparisons to \textit{CholMine}, \textit{RosettaCholesterol}, \textit{PLiCat}, and physics-based MD protocols (CHAMP, PyLipID, MemProtMD). This manuscript represents original work not published or under consideration elsewhere, and all authors have approved its submission. No conflicts of interest exist between the authors and the suggested reviewers below.
 
 \subsection*{Suggested Reviewers}
 \begin{enumerate}
