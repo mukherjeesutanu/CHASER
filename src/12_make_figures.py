@@ -360,52 +360,57 @@ def make_toc():
     plt.close(fig)
 
 
-def make_fig5(fig5_data, cbn_data):
-    """Fig 5: Comprehensive quantitative benchmark vs CholBindNet (published Fig. 8 + direct 750-model head-to-head)."""
-    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(14.6, 9.2))
+def make_fig5(fig5_data, cbn_data, r2_stats):
+    """Fig 5: Structure-level recovery with random nulls, CholBindNet Fig. 8 context, and out-of-design blind stress test."""
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(14.8, 9.4))
 
-    # Panel A: 55 Class A GPCRs (Superfamily-Out CV)
+    # Panel A: 55 Class A GPCRs (5-Fold Superfamily-Out CV vs. Zero-Shot Nulls & 3D Baselines)
     a55 = fig5_data["atlas_55_superfamily_out"]["methods"]
+    gp_null = r2_stats["gpcr55_random_null"]
     specs_a = [
-        ("CRAC/CARC", "CRAC_CARC", "#7f7f7f"),
-        ("KD_TM19", "KD_TM19", "#9467bd"),
-        ("fpocket\n(3D Cavity)", "fpocket_3D", "#8c564b"),
-        ("ZS ProtT5", "ZS_ProtT5_XL", "#17becf"),
-        ("3D Struct\nEnv RF", "3D_Struct_Env_RF", "#bcbd22"),
-        ("FT ESM2\n8M", "FT_ESM2_8M", "#1f77b4"),
-        ("FT ESM2\n150M", "FT_ESM2_150M_Top2", "#1f77b4"),
-        ("FT ESM2\n650M", "FT_ESM2_650M", "#1f77b4"),
-        ("FT ESMC\n6B", "FT_ESMC_6B_12ep", "#2ca02c"),
-        ("FT ProtT5\nXL", "FT_ProtT5_XL", "#ff7f0e"),
-        ("FT Ankh\nLarge", "FT_Ankh_Large", "#d62728"),
+        ("Rand\nWhole", {"top1_5A": {"rate_pct": gp_null["random_whole_protein"]["top1_5A_pct"]}, "top1_exact": {"rate_pct": gp_null["random_whole_protein"]["top1_exact_pct"]}}, "#bbbbbb"),
+        ("Rand\nLF-TM", {"top1_5A": {"rate_pct": gp_null["random_lftm_residue"]["top1_5A_pct"]}, "top1_exact": {"rate_pct": gp_null["random_lftm_residue"]["top1_exact_pct"]}}, "#999999"),
+        ("CRAC/CARC", a55["CRAC_CARC"], "#7f7f7f"),
+        ("KD_TM19", a55["KD_TM19"], "#9467bd"),
+        ("fpocket\n(ZS Core)", a55["fpocket_3D"], "#8c564b"),
+        ("ZS ProtT5", a55["ZS_ProtT5_XL"], "#17becf"),
+        ("3D Struct\nEnv RF", a55["3D_Struct_Env_RF"], "#bcbd22"),
+        ("FT ESM2\n8M (CV)", a55["FT_ESM2_8M"], "#1f77b4"),
+        ("FT ESM2\n150M (CV)", a55["FT_ESM2_150M_Top2"], "#1f77b4"),
+        ("FT ESM2\n650M (CV)", a55["FT_ESM2_650M"], "#1f77b4"),
+        ("FT ESMC\n6B (CV)", a55["FT_ESMC_6B_12ep"], "#2ca02c"),
+        ("FT ProtT5\nXL (CV)", a55["FT_ProtT5_XL"], "#ff7f0e"),
+        ("FT Ankh\nLarge (CV)", a55["FT_Ankh_Large"], "#d62728"),
     ]
     x1 = np.arange(len(specs_a))
     w1 = 0.38
-    vals_5a = [a55[k]["top1_5A"]["rate_pct"] for _, k, _ in specs_a]
-    vals_ex = [a55[k].get("top1_exact", {}).get("rate_pct", 0.0) for _, k, _ in specs_a]
+    vals_5a = [d["top1_5A"]["rate_pct"] for _, d, _ in specs_a]
+    vals_ex = [d.get("top1_exact", {}).get("rate_pct", 0.0) for _, d, _ in specs_a]
     cols_a = [c for _, _, c in specs_a]
 
     ax1.bar(x1 - w1 / 2, vals_5a, w1, color=cols_a, edgecolor="black", lw=0.5, label="Top-1 within 5.0 Å of Hotspot (%)")
     ax1.bar(x1 + w1 / 2, vals_ex, w1, color=cols_a, alpha=0.45, hatch="///", edgecolor="black", lw=0.5, label="Top-1 Exact Hotspot Match (%)")
 
-    for xi, v5, vex, (_, k, _) in zip(x1, vals_5a, vals_ex, specs_a):
-        ax1.text(xi - w1 / 2, v5 + 1.5, f"{v5:.0f}", ha="center", va="bottom", fontsize=6.2, fontweight="bold")
-        if "top1_exact" in a55[k]:
-            ax1.text(xi + w1 / 2, vex + 1.5, f"{vex:.0f}", ha="center", va="bottom", fontsize=6.2)
+    for xi, v5, vex, (_, d, _) in zip(x1, vals_5a, vals_ex, specs_a):
+        ax1.text(xi - w1 / 2, v5 + 1.5, f"{v5:.0f}", ha="center", va="bottom", fontsize=5.8, fontweight="bold")
+        if "top1_exact" in d:
+            ax1.text(xi + w1 / 2, vex + 1.5, f"{vex:.0f}", ha="center", va="bottom", fontsize=5.8)
         else:
-            ax1.text(xi + w1 / 2, 2.5, "N/A", ha="center", va="bottom", fontsize=5.8, color="#555555")
+            ax1.text(xi + w1 / 2, 2.5, "N/A", ha="center", va="bottom", fontsize=5.5, color="#555555")
 
     ax1.set_xticks(x1)
-    ax1.set_xticklabels([l for l, _, _ in specs_a], rotation=28, ha="right", fontsize=7.0)
-    ax1.set_ylim(0, 114)
+    ax1.set_xticklabels([l for l, _, _ in specs_a], rotation=30, ha="right", fontsize=6.6)
+    ax1.set_ylim(0, 115)
     ax1.set_ylabel("Correctly Predicted Structures (% of 55 GPCRs)")
-    ax1.set_title("A. 55 Class A GPCRs (Zero-Coord SF-Out, Blind Top-1 Recovery)")
-    ax1.legend(loc="upper left", fontsize=7.2, frameon=True)
+    ax1.set_title("A. 55 GPCRs: Superfamily-Out CV vs. Random Nulls & Zero-Shot 3D")
+    ax1.legend(loc="upper left", fontsize=7.0, frameon=True)
 
-    # Panel B: 19 Strictly Non-GPCR External Crystal CLR PDBs (Zero-Coord CHASER vs Blind fpocket+CholBindNet)
+    # Panel B: 19 Strictly Non-GPCR External Crystal CLR PDBs (Strict GPCR-OOD vs. Out-of-Design Blind fpocket+CBN)
     ng = fig5_data["ng19_external_gpcr_ood"]["methods"]
     ng_cbn = cbn_data["direct_blind_fpocket_rerank"]["ng19_blind_fpocket_rerank"]["methods"]
+    ng_null = r2_stats["ng19_random_null"]
     specs_b = [
+        ("Rand\nSeq", {"top1_5A": {"rate_pct": ng_null["top1_5A_pct"]}, "top3_5A": {"rate_pct": ng_null["top3_5A_pct"]}, "top5_5A": {"rate_pct": ng_null["top5_5A_pct"]}}, "#bbbbbb"),
         ("CRAC/CARC", ng["CRAC_CARC"], "#7f7f7f"),
         ("KD_TM19", ng["KD_TM19"], "#9467bd"),
         ("apo fpocket\n(3D Cavity)", ng["fpocket_3D"], "#8c564b"),
@@ -430,23 +435,23 @@ def make_fig5(fig5_data, cbn_data):
     ax2.bar(x2 + w2, t5, w2, color=cols_b, alpha=0.35, hatch="///", edgecolor="black", lw=0.5, label="Top-5 ≤ 5.0 Å (%)")
 
     for xi, v1, v5 in zip(x2, t1, t5):
-        ax2.text(xi - w2, v1 + 1.2, f"{v1:.0f}", ha="center", va="bottom", fontsize=5.6, fontweight="bold",
-                 bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=0.3))
-        ax2.text(xi + w2, v5 + 1.2, f"{v5:.0f}", ha="center", va="bottom", fontsize=5.6,
-                 bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=0.3))
+        ax2.text(xi - w2, v1 + 1.2, f"{v1:.0f}", ha="center", va="bottom", fontsize=5.3, fontweight="bold",
+                 bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=0.25))
+        ax2.text(xi + w2, v5 + 1.2, f"{v5:.0f}", ha="center", va="bottom", fontsize=5.3,
+                 bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=0.25))
 
-    ax2.axhline(5.3, color="#555555", ls=":", lw=1.1, label="DiffDock ext. ref. (5.3%, n=57; CBN Fig. 8)")
-    ax2.axhline(13.0, color="#444444", ls="--", lw=1.1, label="Chai-1 ext. ref. (13.0%, n=23; CBN Fig. 8)")
-    ax2.axhline(20.0, color="#222222", ls="-.", lw=1.1, label="LABind ext. ref. (20.0%, n=5; CBN Fig. 8)")
+    ax2.axhline(5.3, color="#555555", ls=":", lw=1.1, label="DiffDock (5.3%, n=57; reported in CBN Fig. 8)")
+    ax2.axhline(13.0, color="#444444", ls="--", lw=1.1, label="Chai-1 (13.0%, n=23; reported in CBN Fig. 8)")
+    ax2.axhline(20.0, color="#222222", ls="-.", lw=1.1, label="LABind (20.0%, n=5; reported in CBN Fig. 8)")
 
     ax2.set_xticks(x2)
-    ax2.set_xticklabels([l for l, _, _ in specs_b], rotation=30, ha="right", fontsize=6.8)
-    ax2.set_ylim(0, 92)
+    ax2.set_xticklabels([l for l, _, _ in specs_b], rotation=30, ha="right", fontsize=6.5)
+    ax2.set_ylim(0, 94)
     ax2.set_ylabel("Structures with CLR Site ≤ 5.0 Å (% of 19 Non-GPCRs)")
-    ax2.set_title("B. 19 Non-GPCRs: Blind CHASER (1D Seq) vs. Blind fpocket + CholBindNet (3D)")
-    ax2.legend(loc="upper left", fontsize=6.1, frameon=True, ncol=2)
+    ax2.set_title("B. 19 Non-GPCRs (GPCR-OOD): 1D CHASER vs. Out-of-Design fpocket+CBN")
+    ax2.legend(loc="upper left", fontsize=5.8, frameon=True, ncol=2)
 
-    # Panel C: CholBindNet Fig. 8 Comparators + Direct Evaluation on Our NG-19 Crystal CLR
+    # Panel C: CholBindNet Fig. 8 Reported Comparators + Direct Evaluation on NG-19 Crystal CLR
     pub = cbn_data["published_cholbindnet_fig8_csvs"]
     nat = cbn_data["direct_native_clr_evaluation"]["ng19_closest_clr_per_protein"]
     bars_c = [
@@ -468,17 +473,17 @@ def make_fig5(fig5_data, cbn_data):
     vals_c = [b[1] for b in bars_c]
     ax3.bar(x3, vals_c, 0.72, color=[b[2] for b in bars_c], hatch=[b[3] for b in bars_c], edgecolor="black", lw=0.6)
     ax3.axvline(6.5, color="#333333", ls="--", lw=1.0)
-    ax3.text(3.0, 103.5, "Known 5 Å Crystal-CLR Classification", ha="center", fontsize=7.6, fontweight="bold")
-    ax3.text(9.5, 103.5, "Blind Localization (CBN Fig. 8)", ha="center", fontsize=7.6, fontweight="bold")
+    ax3.text(3.0, 103.5, "Known 5 Å Crystal-CLR Classification", ha="center", fontsize=7.4, fontweight="bold")
+    ax3.text(9.5, 103.5, "Blind Localization (Reported in CBN Fig. 8)", ha="center", fontsize=7.2, fontweight="bold")
     for xi, vc in zip(x3, vals_c):
-        ax3.text(xi, vc + 1.5, f"{vc:.1f}%", ha="center", va="bottom", fontsize=6.0, fontweight="bold")
+        ax3.text(xi, vc + 1.5, f"{vc:.1f}%", ha="center", va="bottom", fontsize=5.9, fontweight="bold")
     ax3.set_xticks(x3)
-    ax3.set_xticklabels([b[0] for b in bars_c], rotation=32, ha="right", fontsize=6.8)
+    ax3.set_xticklabels([b[0] for b in bars_c], rotation=32, ha="right", fontsize=6.7)
     ax3.set_ylim(0, 112)
     ax3.set_ylabel("Positive / Site Recovery Rate (%)")
-    ax3.set_title("C. CholBindNet Fig. 8 (n=57) & Direct NG-19 Native Crystal-CLR Evaluation")
+    ax3.set_title("C. CholBindNet Fig. 8 (n=57, Reported) & Direct NG-19 Crystal-CLR Run")
 
-    # Panel D: Blind fpocket Cavity Discrimination: True Cholesterol Pockets vs Non-Cholesterol Decoy Pockets
+    # Panel D: Threshold-Free Cavity Discrimination (AUROC) & Cutoff >= 0.5 Saturation under Blind Repurposing
     a55_cbn = cbn_data["direct_blind_fpocket_rerank"]["atlas55_blind_fpocket_rerank"]["methods"]
     groups_d = [
         ("NG-19\nChol-GNN", ng_cbn["fpocket_plus_Chol_GNN"]),
@@ -493,20 +498,20 @@ def make_fig5(fig5_data, cbn_data):
     tp_r = [g[1]["hit_pocket_ge05_pct"] for g in groups_d]
     fp_r = [g[1]["decoy_pocket_fp_ge05_pct"] for g in groups_d]
     aucs = [g[1]["pocket_auroc"] for g in groups_d]
-    ax4.bar(x4 - w4 / 2, tp_r, w4, color="#2ca02c", edgecolor="black", lw=0.6, label="True Chol Pocket ≥ 0.5 (%)")
-    ax4.bar(x4 + w4 / 2, fp_r, w4, color="#d62728", alpha=0.82, hatch="///", edgecolor="black", lw=0.6, label="Non-Chol Decoy Pocket ≥ 0.5 (False Pos %)")
+    ax4.bar(x4 - w4 / 2, tp_r, w4, color="#2ca02c", edgecolor="black", lw=0.6, label="True Chol Cavity ≥ 0.5 (%)")
+    ax4.bar(x4 + w4 / 2, fp_r, w4, color="#d62728", alpha=0.82, hatch="///", edgecolor="black", lw=0.6, label="Non-Chol Decoy Cavity ≥ 0.5 (%)")
     for xi, tpv, fpv, auc in zip(x4, tp_r, fp_r, aucs):
-        ax4.text(xi - w4 / 2, tpv + 1.2, f"{tpv:.1f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold")
-        ax4.text(xi + w4 / 2, fpv + 1.2, f"{fpv:.1f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold")
-        ax4.text(xi, max(tpv, fpv) + 6.5, f"AUC={auc:.3f}", ha="center", va="bottom", fontsize=6.7,
+        ax4.text(xi - w4 / 2, tpv + 1.2, f"{tpv:.1f}", ha="center", va="bottom", fontsize=6.3, fontweight="bold")
+        ax4.text(xi + w4 / 2, fpv + 1.2, f"{fpv:.1f}", ha="center", va="bottom", fontsize=6.3, fontweight="bold")
+        ax4.text(xi, max(tpv, fpv) + 6.8, f"AUROC={auc:.3f}", ha="center", va="bottom", fontsize=6.5, fontweight="bold",
                  bbox=dict(facecolor="#fff7e6", edgecolor="#cccccc", pad=1.2))
     ax4.axvline(2.5, color="#444444", ls=":", lw=1.0)
     ax4.set_xticks(x4)
-    ax4.set_xticklabels([g[0] for g in groups_d], fontsize=7.6)
+    ax4.set_xticklabels([g[0] for g in groups_d], fontsize=7.5)
     ax4.set_ylim(0, 128)
-    ax4.set_ylabel("fpocket Cavities Scored Positive (≥ 0.5, %)")
-    ax4.set_title("D. Blind fpocket Cavity Scoring: CholBindNet Decoy Saturation vs. AUROC")
-    ax4.legend(loc="upper center", ncol=2, fontsize=7.0, frameon=True)
+    ax4.set_ylabel("fpocket Cavities Scored Positive at Default 0.5 (%)")
+    ax4.set_title("D. Out-of-Design Blind Cavity Repurposing: Threshold-Free AUROC")
+    ax4.legend(loc="upper center", ncol=2, fontsize=6.8, frameon=True)
 
     fig.tight_layout()
     save_fig(fig, "fig5_structure_recovery")
@@ -525,6 +530,7 @@ def main():
     c3_pae = json.load(open(f"{OUT_DIR}/control3_ankh_large_prott5_xl.json"))
     fig5_data = json.load(open(f"{OUT_DIR}/rev_fig5_structure_recovery.json"))
     cbn_data = json.load(open(f"{OUT_DIR}/rev_cholbindnet_head2head.json"))
+    r2_stats = json.load(open(f"{OUT_DIR}/rev_revision2_stats.json"))
 
     c3a_map = {
         "esm2_8m": json.load(open(f"{OUT_DIR}/control3_esm2_8m.json"))["esm2_8m"]["control3a_gpcr_uniprot_wt"],
@@ -547,7 +553,7 @@ def main():
     make_fig2(champ, rev1)
     make_fig3(c3a_map, c3b_map)
     make_fig4(champ, sert, rev1, rev_sol, rev_ankh)
-    make_fig5(fig5_data, cbn_data)
+    make_fig5(fig5_data, cbn_data, r2_stats)
     make_toc()
     print("Regenerated all 5 figures + TOC graphic in", FIG_DIR)
 

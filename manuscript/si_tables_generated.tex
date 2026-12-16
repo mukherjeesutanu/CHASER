@@ -308,12 +308,14 @@ Ankh-Large & SERT 7LIA & 1.134 ($p=0.186$) & 1.905 ($p<0.001$) & L45H0 & 11.041$
 
 \begin{table}[htbp]
 \centering\scriptsize
-\caption{Structure-level site recovery rates ($\le 5.0\,\text{\AA}$ heavy-atom distance to native CHAMP hotspots on 55 Class~A GPCRs and to native crystal \texttt{CLR} on 19 strictly non-GPCR PDBs; 95\% Wilson binomial CIs), evaluated analogously to CholBindNet Fig.~8 alongside apo 3D \texttt{fpocket} cavity predictions.}
+\caption{Structure-level site recovery rates ($\le 5.0\,\text{\AA}$ heavy-atom distance to native CHAMP hotspots on 55 Class~A GPCRs and to native crystal \texttt{CLR} on 19 strictly non-GPCR PDBs; 95\% Wilson binomial CIs), evaluated alongside analytic random residue null expectations, exact McNemar paired tests (GPCR-55 exact match: FT ProtT5-XL $52/55$ vs.\ \texttt{3D\_Struct\_Env\_RF} $42/55$, $p=0.00635$), and zero-shot apo 3D \texttt{fpocket} cavity predictions. Note that CHASER models on GPCR-55 are 5-fold Superfamily-Out cross-validated, whereas \texttt{fpocket} receives no GPCR retraining.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccc}
 \toprule
 Benchmark & Method & Top-1 $\le 5.0\,\text{\AA}$ [95\% CI] & Top-1 Exact & Top-3 $\le 5.0\,\text{\AA}$ & Top-5 $\le 5.0\,\text{\AA}$ \\
 \midrule
+55 Class A GPCRs (Null) & Random whole-protein residue & 46.0\% (expected) & 7.2\% & 83.9\% & 95.0\% \\
+55 Class A GPCRs (Null) & Random LF-TM residue & 65.4\% (expected) & 19.3\% & 95.5\% & 99.3\% \\
 55 Class A GPCRs (SF-Out) & CRAC / CARC & 29.1\% (16/55) [18.8, 42.1] & 3.6\% (2/55) & 47.3\% & 56.4\% \\
 55 Class A GPCRs (SF-Out) & KD\_TM19 & 81.8\% (45/55) [69.7, 89.8] & 16.4\% (9/55) & 90.9\% & 96.4\% \\
 55 Class A GPCRs (SF-Out) & fpocket (3D apo cavity) & 40.0\% (22/55) [28.1, 53.2] & -- & 76.4\% & 89.1\% \\
@@ -326,6 +328,7 @@ Benchmark & Method & Top-1 $\le 5.0\,\text{\AA}$ [95\% CI] & Top-1 Exact & Top-3
 55 Class A GPCRs (SF-Out) & CHASER FT ProtT5-XL & 100.0\% (55/55) [93.5, 100.0] & 94.5\% (52/55) & 100.0\% & 100.0\% \\
 55 Class A GPCRs (SF-Out) & CHASER FT Ankh-Large & 100.0\% (55/55) [93.5, 100.0] & 90.9\% (50/55) & 100.0\% & 100.0\% \\
 \midrule
+19 Non-GPCR PDBs (Null) & Random protein sequence residue & 5.9\% (expected) & 5.6\% & 16.2\% & 24.9\% \\
 19 Non-GPCR PDBs (GPCR-OOD) & CRAC / CARC & 10.5\% (2/19) [2.9, 31.4] & 10.5\% & 15.8\% & 15.8\% \\
 19 Non-GPCR PDBs (GPCR-OOD) & KD\_TM19 & 0.0\% (0/19) [0.0, 16.8] & 0.0\% & 21.1\% & 42.1\% \\
 19 Non-GPCR PDBs (GPCR-OOD) & fpocket (3D apo cavity) & 15.8\% (3/19) [5.5, 37.6] & 15.8\% & 26.3\% & 31.6\% \\
@@ -341,31 +344,31 @@ Benchmark & Method & Top-1 $\le 5.0\,\text{\AA}$ [95\% CI] & Top-1 Exact & Top-3
 
 \begin{table}[htbp]
 \centering\scriptsize
-\caption{Direct head-to-head evaluation of \textbf{CholBindNet} (750 official PyTorch/PyG weights across 5 experiments $\times$ 50 bins; implementation verified to $\max|\Delta|\le 10^{-6}$ on \texttt{6AWO}, \texttt{7RM5}, \texttt{7SK3}) across published Figure~8 comparators, known crystal-CLR $5.0\,\text{\AA}$ pocket classification on NG-19 ($18/19$ structures absent from CholBindNet \texttt{TestEvaluationFiles}), and blind \texttt{fpocket} cavity reranking.}
+\caption{Direct evaluation of \textbf{CholBindNet} (750 official weights across 5 experiments $\times$ 50 bins; verified to $\max|\Delta|\le 10^{-6}$ on \texttt{6AWO}, \texttt{7RM5}, \texttt{7SK3}) across published Figure~8 comparators, intended crystal-CLR $5.0\,\text{\AA}$ pocket classification on NG-19 ($18/19$ absent from CholBindNet \texttt{TestEvaluationFiles}), and out-of-design blind \texttt{fpocket} cavity reranking (reporting threshold-free Pocket AUROC first, 95\% Wilson CIs, and default $\ge 0.5$ rates).}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccc}
 \toprule
-Regime / Dataset & Model / Pipeline & Positivity / Top-1 ($\ge 0.5$ or $\le 5\,\text{\AA}$) & Top-3 / Top-5 or Mean Score & Decoy FP ($\ge 0.5$) & Pocket AUROC / Note \\
+Regime / Dataset & Model / Pipeline & Positivity / Top-1 [95\% CI] & Top-3 / Top-5 or Mean Score & Pocket AUROC & Decoy $\ge 0.5$ / Note \\
 \midrule
-CBN Fig.~8 ($n=57$ known CLR) & Chol-GNN & 95.1\% $\pm$ 0.8\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
-CBN Fig.~8 ($n=57$ known CLR) & Chol-3DCNN & 91.2\% $\pm$ 2.1\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
-CBN Fig.~8 ($n=57$ known CLR) & Chol-GCN & 89.1\% $\pm$ 0.8\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
-CBN Fig.~8 ($n=57$ known CLR) & Chol-GAT & 80.0\% $\pm$ 3.2\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
-CBN Fig.~8 ($n=55$, blind) & AlphaFold~3 (min / ctr) & 52.7\% / 10.9\% & -- & -- & Ligand-free co-folding \\
-CBN Fig.~8 ($n=50$, blind) & P2Rank-FT / P2Rank reg. & 40.4\% any / 16.0\% any & Top-3 FT: 3.6\% (reg. 2.0\%) & -- & 3D cavity finder \\
-CBN Fig.~8 ($n=5,23,57$) & LABind / Chai-1 / DiffDock & 20.0\% / 8.7\% ($13.0$\% $\le 10\,\text{\AA}$) / 5.3\% & -- & -- & General docking/ligand \\
+CBN Fig.~8 ($n=57$, reported) & Chol-GNN & 95.1\% $\pm$ 0.8\% & Spy: 100.0\% & -- & Intended $5\,\text{\AA}$ Xtal CLR \\
+CBN Fig.~8 ($n=57$, reported) & Chol-3DCNN & 91.2\% $\pm$ 2.1\% & Spy: 100.0\% & -- & Intended $5\,\text{\AA}$ Xtal CLR \\
+CBN Fig.~8 ($n=57$, reported) & Chol-GCN & 89.1\% $\pm$ 0.8\% & Spy: 100.0\% & -- & Intended $5\,\text{\AA}$ Xtal CLR \\
+CBN Fig.~8 ($n=57$, reported) & Chol-GAT & 80.0\% $\pm$ 3.2\% & Spy: 100.0\% & -- & Intended $5\,\text{\AA}$ Xtal CLR \\
+CBN Fig.~8 ($n=55$, reported) & AlphaFold~3 (min / ctr) & 52.7\% / 10.9\% & -- & -- & Ligand-free co-folding \\
+CBN Fig.~8 ($n=50$, reported) & P2Rank-FT / P2Rank reg. & 40.4\% any / 16.0\% any & Top-3 FT: 3.6\% (reg. 2.0\%) & -- & 3D cavity finder \\
+CBN Fig.~8 ($n=5,23,57$, rep.) & LABind / Chai-1 / DiffDock & 20.0\% / 8.7\% ($13.0$\% $\le 10\,\text{\AA}$) / 5.3\% & -- & -- & General docking/ligand \\
 \midrule
-NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GNN (direct) & 70.5\% (68.9\% novel) & Mean 0.657 ($n=134$ all: 69.1\%) & -- & Site-given Xtal CLR \\
-NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GCN (direct) & 75.8\% (77.8\% novel) & Mean 0.682 ($n=134$ all: 74.6\%) & -- & Site-given Xtal CLR \\
-NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GAT (direct) & 68.4\% (66.7\% novel) & Mean 0.645 ($n=134$ all: 69.6\%) & -- & Site-given Xtal CLR \\
+NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GNN (direct) & 70.5\% (ens: 14/19 [51.2, 88.2]; 68.9\% novel) & Mean 0.657 ($n=134$ all: 69.1\%) & -- & Intended $5\,\text{\AA}$ Xtal CLR \\
+NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GCN (direct) & 75.8\% (ens: 15/19 [56.7, 91.5]; 77.8\% novel) & Mean 0.682 ($n=134$ all: 74.6\%) & -- & Intended $5\,\text{\AA}$ Xtal CLR \\
+NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GAT (direct) & 68.4\% (ens: 13/19 [46.0, 84.6]; 66.7\% novel) & Mean 0.645 ($n=134$ all: 69.6\%) & -- & Intended $5\,\text{\AA}$ Xtal CLR \\
 \midrule
-NG-19 blind ($1,801$ pockets) & apo \texttt{fpocket} default & 15.8\% (3/19) & 31.6\% / 47.4\% & -- & Cavity geometry only \\
-NG-19 blind ($1,801$ pockets) & \texttt{fpocket} + Chol-GNN & 15.8\% (3/19) & 26.3\% / 47.4\% (hit $\ge 0.5$: 93.2\%) & 96.2\% & 0.5235 \\
-NG-19 blind ($1,801$ pockets) & \texttt{fpocket} + Chol-GCN & 36.8\% (7/19) & 42.1\% / 52.6\% (hit $\ge 0.5$: 89.6\%) & 86.9\% & 0.6242 \\
-NG-19 blind ($1,801$ pockets) & \texttt{fpocket} + Chol-GAT & 10.5\% (2/19) & 15.8\% / 31.6\% (hit $\ge 0.5$: 88.0\%) & 87.6\% & 0.5129 \\
-GPCR-55 blind ($1,124$ shells) & apo \texttt{fpocket\_atm} default & 89.1\% (49/55) & 100.0\% / 100.0\% & -- & Residue shells (vs 40.0\% vert.) \\
-GPCR-55 blind ($1,124$ shells) & \texttt{fpocket\_atm} + Chol-GNN & 76.4\% (42/55) & 96.4\% / 100.0\% (hit $\ge 0.5$: 96.6\%) & 98.2\% & 0.5351 \\
-GPCR-55 blind ($1,124$ shells) & \texttt{fpocket\_atm} + Chol-GCN & 69.1\% (38/55) & 94.5\% / 100.0\% (hit $\ge 0.5$: 96.4\%) & 88.2\% & 0.6186 \\
-GPCR-55 blind ($1,124$ shells) & \texttt{fpocket\_atm} + Chol-GAT & 49.1\% (27/55) & 87.3\% / 98.2\% (hit $\ge 0.5$: 93.2\%) & 90.0\% & 0.5114 \\
+NG-19 blind ($1,801$ pockets) & apo \texttt{fpocket\_atm} default & 15.8\% (3/19) [5.5, 37.6] & 31.6\% / 47.4\% & -- & Cavity geometry only \\
+NG-19 out-of-design ($1,801$ pock.) & \texttt{fpocket} + Chol-GNN & 15.8\% (3/19) [5.5, 37.6] & 26.3\% [11.8, 48.8] / 47.4\% & 0.5235 & 96.2\% (hit 93.2\%) \\
+NG-19 out-of-design ($1,801$ pock.) & \texttt{fpocket} + Chol-GCN & 36.8\% (7/19) [19.1, 59.0] & 42.1\% [23.1, 63.7] / 52.6\% & 0.6242 & 86.9\% (hit 89.6\%) \\
+NG-19 out-of-design ($1,801$ pock.) & \texttt{fpocket} + Chol-GAT & 10.5\% (2/19) [2.9, 31.4] & 15.8\% [5.5, 37.6] / 31.6\% & 0.5129 & 87.6\% (hit 88.0\%) \\
+GPCR-55 blind ($1,124$ shells) & apo \texttt{fpocket\_atm} default & 89.1\% (49/55) [78.2, 94.9] & 100.0\% / 100.0\% & -- & Lining shells (vs 40.0\% vert.) \\
+GPCR-55 out-of-design ($1,124$ sh.) & \texttt{fpocket\_atm} + Chol-GNN & 76.4\% (42/55) [63.7, 85.6] & 96.4\% / 100.0\% & 0.5351 & 98.2\% (hit 96.6\%) \\
+GPCR-55 out-of-design ($1,124$ sh.) & \texttt{fpocket\_atm} + Chol-GCN & 69.1\% (38/55) [56.0, 79.7] & 94.5\% / 100.0\% & 0.6186 & 88.2\% (hit 96.4\%) \\
+GPCR-55 out-of-design ($1,124$ sh.) & \texttt{fpocket\_atm} + Chol-GAT & 49.1\% (27/55) [36.4, 61.9] & 87.3\% / 98.2\% & 0.5114 & 90.0\% (hit 93.2\%) \\
 \bottomrule\end{tabular}}
 \end{table}
