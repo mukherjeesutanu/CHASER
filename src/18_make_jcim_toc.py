@@ -170,7 +170,7 @@ def main():
                                  facecolor=bar_col, edgecolor="none", zorder=3)
         ax.add_patch(rect)
 
-    # Colorful residue blocks (no text)
+    # Colorful residue blocks with single-letter amino acids (all other titles/labels omitted)
     for r_idx, seq in enumerate(msa_rows):
         y_top = grid_y1 - (r_idx + 1) * rh
         for c_idx, aa in enumerate(seq):
@@ -178,6 +178,8 @@ def main():
             tile = patches.Rectangle((grid_x0 + c_idx * cw, y_top), cw, rh,
                                      facecolor=bg, edgecolor="white", linewidth=0.35, alpha=0.92, zorder=2)
             ax.add_patch(tile)
+            ax.text(grid_x0 + (c_idx + 0.5) * cw, y_top + rh * 0.48, aa, ha="center", va="center",
+                    fontsize=3.6, fontweight="bold", family="monospace", color="white", zorder=3)
 
     # Frame conserved W4.50 column cleanly
     w_box = patches.Rectangle((grid_x0 + 5 * cw, grid_y0), cw, grid_y1 - grid_y0,
