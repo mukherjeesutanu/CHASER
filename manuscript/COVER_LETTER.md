@@ -11,11 +11,11 @@ Editor-in-Chief
 *Journal of Chemical Information and Modeling*
 Michigan State University, East Lansing, Michigan, USA
 
-**Subject:** Submission of Manuscript *"CHASER: Protein Language Model-based Cholesterol Hotspot Prediction Matching Coarse-Grained MD Residence Kinetics"* for consideration as an Article in *Journal of Chemical Information and Modeling*
+**Subject:** Submission of Manuscript *"Protein Language Model Embeddings Identify Cholesterol-Binding Hotspots in Membrane Proteins"* for consideration as an Article in *Journal of Chemical Information and Modeling*
 
 Dear Prof. Merz,
 
-We are pleased to submit our manuscript entitled **"CHASER: Protein Language Model-based Cholesterol Hotspot Prediction Matching Coarse-Grained MD Residence Kinetics"** by Sutanu Mukhopadhyay and Suman Chakrabarty for consideration for publication as a full Article in *Journal of Chemical Information and Modeling*.
+We are pleased to submit our manuscript entitled **"Protein Language Model Embeddings Identify Cholesterol-Binding Hotspots in Membrane Proteins"** by Sutanu Mukhopadhyay and Suman Chakrabarty for consideration for publication as a full Article in *Journal of Chemical Information and Modeling*.
 
 Two recent studies in *JCIM* motivated this investigation: (1) Sotillo-Núñez et al. (*J. Chem. Inf. Model.* 2026, 66, 12667–12681), who introduced the coarse-grained MD-based Cholesterol Hot Spot Automated Mapping Protocol (CHAMP) and *GPCRCholesterolAtlas*, and (2) Sargsyan (*J. Chem. Inf. Model.* 2026, 66, 3363–3367), who demonstrated that protein language model (pLM) embeddings and attention heads encode binding-site chemistry directly from sequence. Predicting membrane cholesterol hotspots directly from primary amino acid sequence is substantially harder than short-range metal coordination because canonical linear patterns (*CRAC*/*CARC*) perform near-randomly (ROC-AUC = 0.4676) and lipid-facing sterol grooves lack conserved catalytic triads.
 
