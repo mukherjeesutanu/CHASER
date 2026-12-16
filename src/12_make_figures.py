@@ -360,6 +360,95 @@ def make_toc():
     plt.close(fig)
 
 
+def make_fig5(fig5_data):
+    """Fig 5: CholBindNet Figure 8-style structure-level <= 5.0 A site recovery benchmark."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2))
+
+    # Panel A: 55 Class A GPCRs (Superfamily-Out CV)
+    a55 = fig5_data["atlas_55_superfamily_out"]["methods"]
+    specs_a = [
+        ("CRAC/CARC", "CRAC_CARC", "#7f7f7f"),
+        ("KD_TM19", "KD_TM19", "#9467bd"),
+        ("fpocket\n(3D Cavity)", "fpocket_3D", "#8c564b"),
+        ("ZS ProtT5", "ZS_ProtT5_XL", "#17becf"),
+        ("3D Struct\nEnv RF", "3D_Struct_Env_RF", "#bcbd22"),
+        ("FT ESM2\n8M", "FT_ESM2_8M", "#1f77b4"),
+        ("FT ESM2\n150M", "FT_ESM2_150M_Top2", "#1f77b4"),
+        ("FT ESM2\n650M", "FT_ESM2_650M", "#1f77b4"),
+        ("FT ESMC\n6B", "FT_ESMC_6B_12ep", "#2ca02c"),
+        ("FT ProtT5\nXL", "FT_ProtT5_XL", "#ff7f0e"),
+        ("FT Ankh\nLarge", "FT_Ankh_Large", "#d62728"),
+    ]
+    x1 = np.arange(len(specs_a))
+    w1 = 0.38
+    vals_5a = [a55[k]["top1_5A"]["rate_pct"] for _, k, _ in specs_a]
+    vals_ex = [a55[k].get("top1_exact", {}).get("rate_pct", 0.0) for _, k, _ in specs_a]
+    cols_a = [c for _, _, c in specs_a]
+
+    b1 = ax1.bar(x1 - w1 / 2, vals_5a, w1, color=cols_a, edgecolor="black", lw=0.5, label="Top-1 within 5.0 Å of Hotspot (%)")
+    b2 = ax1.bar(x1 + w1 / 2, vals_ex, w1, color=cols_a, alpha=0.45, hatch="///", edgecolor="black", lw=0.5, label="Top-1 Exact Hotspot Match (%)")
+
+    for xi, v5, vex, (_, k, _) in zip(x1, vals_5a, vals_ex, specs_a):
+        ax1.text(xi - w1 / 2, v5 + 1.5, f"{v5:.0f}", ha="center", va="bottom", fontsize=6.2, fontweight="bold")
+        if "top1_exact" in a55[k]:
+            ax1.text(xi + w1 / 2, vex + 1.5, f"{vex:.0f}", ha="center", va="bottom", fontsize=6.2)
+        else:
+            ax1.text(xi + w1 / 2, 2.5, "N/A", ha="center", va="bottom", fontsize=5.8, color="#555555")
+
+    ax1.set_xticks(x1)
+    ax1.set_xticklabels([l for l, _, _ in specs_a], rotation=28, ha="right", fontsize=7.0)
+    ax1.set_ylim(0, 114)
+    ax1.set_ylabel("Correctly Predicted Structures (% of 55 GPCRs)")
+    ax1.set_title("A. 55 Class A GPCRs (Superfamily-Out CV, Top-1 Recovery)")
+    ax1.legend(loc="upper left", fontsize=7.2, frameon=True)
+
+    # Panel B: 19 Strictly Non-GPCR External Crystal CLR PDBs (GPCR-OOD)
+    ng = fig5_data["ng19_external_gpcr_ood"]["methods"]
+    specs_b = [
+        ("CRAC/CARC", "CRAC_CARC", "#7f7f7f"),
+        ("KD_TM19", "KD_TM19", "#9467bd"),
+        ("fpocket\n(3D Cavity)", "fpocket_3D", "#8c564b"),
+        ("CHASER\nESM2-8M", "CHASER_ESM2_8M", "#1f77b4"),
+        ("CHASER\n150M (MLP)", "CHASER_ESM2_150M_MLP", "#17becf"),
+        ("CHASER\n150M (FT)", "CHASER_ESM2_150M_FT", "#1f77b4"),
+        ("CHASER\n650M", "CHASER_ESM2_650M", "#1f77b4"),
+        ("CHASER\nProtT5", "CHASER_ProtT5_XL", "#ff7f0e"),
+        ("CHASER\nAnkh", "CHASER_Ankh_Large", "#d62728"),
+        ("CHASER\nESMC-6B", "CHASER_ESMC_6B", "#2ca02c"),
+    ]
+    x2 = np.arange(len(specs_b))
+    w2 = 0.27
+    t1 = [ng[k]["top1_5A"]["rate_pct"] for _, k, _ in specs_b]
+    t3 = [ng[k]["top3_5A"]["rate_pct"] for _, k, _ in specs_b]
+    t5 = [ng[k]["top5_5A"]["rate_pct"] for _, k, _ in specs_b]
+    cols_b = [c for _, _, c in specs_b]
+
+    ax2.bar(x2 - w2, t1, w2, color=cols_b, edgecolor="black", lw=0.5, label="Top-1 ≤ 5.0 Å (%)")
+    ax2.bar(x2, t3, w2, color=cols_b, alpha=0.62, hatch="..", edgecolor="black", lw=0.5, label="Top-3 ≤ 5.0 Å (%)")
+    ax2.bar(x2 + w2, t5, w2, color=cols_b, alpha=0.35, hatch="///", edgecolor="black", lw=0.5, label="Top-5 ≤ 5.0 Å (%)")
+
+    for xi, v1, v5 in zip(x2, t1, t5):
+        ax2.text(xi - w2, v1 + 1.2, f"{v1:.0f}%", ha="center", va="bottom", fontsize=5.8, fontweight="bold",
+                 bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=0.4))
+        ax2.text(xi + w2, v5 + 1.2, f"{v5:.0f}%", ha="center", va="bottom", fontsize=5.8,
+                 bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=0.4))
+
+    # Published external ligand/docking Top-1 references from CholBindNet Fig. 8 (Hernandez et al. 2026)
+    ax2.axhline(5.3, color="#555555", ls=":", lw=1.1, label="DiffDock ext. ref. (5.3%, n=57; CholBindNet Fig. 8)")
+    ax2.axhline(13.0, color="#444444", ls="--", lw=1.1, label="Chai-1 ext. ref. (13.0%, n=23; CholBindNet Fig. 8)")
+    ax2.axhline(20.0, color="#222222", ls="-.", lw=1.1, label="LABind ext. ref. (20.0%, n=5; CholBindNet Fig. 8)")
+
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels([l for l, _, _ in specs_b], rotation=28, ha="right", fontsize=7.0)
+    ax2.set_ylim(0, 92)
+    ax2.set_ylabel("Structures with CLR Site ≤ 5.0 Å (% of 19 Non-GPCR PDBs)")
+    ax2.set_title("B. 19 Strictly Non-GPCR Crystal CLR PDBs (Zero-Coord GPCR-OOD)")
+    ax2.legend(loc="upper left", fontsize=6.4, frameon=True, ncol=2)
+
+    fig.tight_layout()
+    save_fig(fig, "fig5_structure_recovery")
+
+
 def main():
     os.makedirs(FIG_DIR, exist_ok=True)
     champ = json.load(open(f"{OUT_DIR}/champ_7fee.json"))
@@ -371,6 +460,7 @@ def main():
     rev_esmc = json.load(open(f"{OUT_DIR}/rev_gluon_esmc6b.json"))
     esmc = json.load(open(f"{OUT_DIR}/esmc6b_results.json"))
     c3_pae = json.load(open(f"{OUT_DIR}/control3_ankh_large_prott5_xl.json"))
+    fig5_data = json.load(open(f"{OUT_DIR}/rev_fig5_structure_recovery.json"))
 
     c3a_map = {
         "esm2_8m": json.load(open(f"{OUT_DIR}/control3_esm2_8m.json"))["esm2_8m"]["control3a_gpcr_uniprot_wt"],
@@ -393,8 +483,9 @@ def main():
     make_fig2(champ, rev1)
     make_fig3(c3a_map, c3b_map)
     make_fig4(champ, sert, rev1, rev_sol, rev_ankh)
+    make_fig5(fig5_data)
     make_toc()
-    print("Regenerated all 4 figures + TOC graphic in", FIG_DIR)
+    print("Regenerated all 5 figures + TOC graphic in", FIG_DIR)
 
 
 if __name__ == "__main__":

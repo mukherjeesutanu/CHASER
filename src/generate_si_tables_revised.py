@@ -272,6 +272,44 @@ def main():
             lines.append(f"{mlbl} & {tlbl} & {at['fold_vs_tm_matched']:.3f} ({pm_mean}) & {at['max_fold_vs_tm_matched']:.3f} ({pm_max}) & {at['best_head']} & {at['best_head_fold_vs_global']:.3f}$\\times$ & {pfw} \\\\")
     lines.append("\\bottomrule\\end{tabular}}\n\\end{table}\n")
 
+    # Table S9: Structure-level <= 5.0 A site recovery benchmark (CholBindNet Fig. 8 style)
+    f5_path = f"{OUT}/rev_fig5_structure_recovery.json"
+    if os.path.exists(f5_path):
+        f5 = json.load(open(f5_path))
+        lines.append("\\begin{table}[htbp]")
+        lines.append("\\centering\\scriptsize")
+        lines.append("\\caption{Structure-level site recovery rates ($\\le 5.0\\,\\text{\\AA}$ heavy-atom distance to native CHAMP hotspots on 55 Class~A GPCRs and to native crystal \\texttt{CLR} on 19 strictly non-GPCR PDBs; 95\\% Wilson binomial CIs), evaluated analogously to CholBindNet Fig.~8 alongside apo 3D \\texttt{fpocket} cavity predictions.}")
+        lines.append("\\resizebox{\\textwidth}{!}{%")
+        lines.append("\\begin{tabular}{llcccc}")
+        lines.append("\\toprule")
+        lines.append("Benchmark & Method & Top-1 $\\le 5.0\\,\\text{\\AA}$ [95\\% CI] & Top-1 Exact & Top-3 $\\le 5.0\\,\\text{\\AA}$ & Top-5 $\\le 5.0\\,\\text{\\AA}$ \\\\")
+        lines.append("\\midrule")
+        a_ord = [
+            ("CRAC / CARC", "CRAC_CARC"), ("KD\\_TM19", "KD_TM19"), ("fpocket (3D apo cavity)", "fpocket_3D"),
+            ("ZS ProtT5-XL", "ZS_ProtT5_XL"), ("3D Struct Env RF", "3D_Struct_Env_RF"),
+            ("CHASER FT ESM-2 8M", "FT_ESM2_8M"), ("CHASER FT ESM-2 150M", "FT_ESM2_150M_Top2"),
+            ("CHASER FT ESM-2 650M", "FT_ESM2_650M"), ("CHASER FT ESMC-6B", "FT_ESMC_6B_12ep"),
+            ("CHASER FT ProtT5-XL", "FT_ProtT5_XL"), ("CHASER FT Ankh-Large", "FT_Ankh_Large"),
+        ]
+        for lbl, key in a_ord:
+            d = f5["atlas_55_superfamily_out"]["methods"][key]
+            t1, t3, t5 = d["top1_5A"], d["top3_5A"], d["top5_5A"]
+            ex_s = f"{d['top1_exact']['rate_pct']:.1f}\\% ({d['top1_exact']['hits']}/55)" if "top1_exact" in d else "--"
+            lines.append(f"55 Class A GPCRs (SF-Out) & {lbl} & {t1['rate_pct']:.1f}\\% ({t1['hits']}/55) [{t1['ci95_pct'][0]:.1f}, {t1['ci95_pct'][1]:.1f}] & {ex_s} & {t3['rate_pct']:.1f}\\% & {t5['rate_pct']:.1f}\\% \\\\")
+        lines.append("\\midrule")
+        n_ord = [
+            ("CRAC / CARC", "CRAC_CARC"), ("KD\\_TM19", "KD_TM19"), ("fpocket (3D apo cavity)", "fpocket_3D"),
+            ("CHASER ESM-2 8M (OOD)", "CHASER_ESM2_8M"), ("CHASER ESM-2 150M MLP (OOD)", "CHASER_ESM2_150M_MLP"),
+            ("CHASER ESM-2 150M FT (OOD)", "CHASER_ESM2_150M_FT"), ("CHASER ESM-2 650M (OOD)", "CHASER_ESM2_650M"),
+            ("CHASER ProtT5-XL (OOD)", "CHASER_ProtT5_XL"), ("CHASER Ankh-Large (OOD)", "CHASER_Ankh_Large"),
+            ("CHASER ESMC-6B (OOD)", "CHASER_ESMC_6B"),
+        ]
+        for lbl, key in n_ord:
+            d = f5["ng19_external_gpcr_ood"]["methods"][key]
+            t1, t3, t5 = d["top1_5A"], d["top3_5A"], d["top5_5A"]
+            lines.append(f"19 Non-GPCR PDBs (GPCR-OOD) & {lbl} & {t1['rate_pct']:.1f}\\% ({t1['hits']}/19) [{t1['ci95_pct'][0]:.1f}, {t1['ci95_pct'][1]:.1f}] & {t1['rate_pct']:.1f}\\% & {t3['rate_pct']:.1f}\\% & {t5['rate_pct']:.1f}\\% \\\\")
+        lines.append("\\bottomrule\\end{tabular}}\n\\end{table}\n")
+
     with open(f"{MS_DIR}/si_tables_generated.tex", "w") as f:
         f.write("\n".join(lines))
     print("Wrote revised si_tables_generated.tex with", len(lines), "lines.")

@@ -305,3 +305,36 @@ Ankh-Large & CB1 7FEE & 1.130 ($p=0.151$) & 1.021 ($p=0.418$) & L46H12 & 2.820$\
 Ankh-Large & SERT 7LIA & 1.134 ($p=0.186$) & 1.905 ($p<0.001$) & L45H0 & 11.041$\times$ & $<0.001$ \\
 \bottomrule\end{tabular}}
 \end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Structure-level site recovery rates ($\le 5.0\,\text{\AA}$ heavy-atom distance to native CHAMP hotspots on 55 Class~A GPCRs and to native crystal \texttt{CLR} on 19 strictly non-GPCR PDBs; 95\% Wilson binomial CIs), evaluated analogously to CholBindNet Fig.~8 alongside apo 3D \texttt{fpocket} cavity predictions.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Benchmark & Method & Top-1 $\le 5.0\,\text{\AA}$ [95\% CI] & Top-1 Exact & Top-3 $\le 5.0\,\text{\AA}$ & Top-5 $\le 5.0\,\text{\AA}$ \\
+\midrule
+55 Class A GPCRs (SF-Out) & CRAC / CARC & 29.1\% (16/55) [18.8, 42.1] & 3.6\% (2/55) & 47.3\% & 56.4\% \\
+55 Class A GPCRs (SF-Out) & KD\_TM19 & 81.8\% (45/55) [69.7, 89.8] & 16.4\% (9/55) & 90.9\% & 96.4\% \\
+55 Class A GPCRs (SF-Out) & fpocket (3D apo cavity) & 40.0\% (22/55) [28.1, 53.2] & -- & 76.4\% & 89.1\% \\
+55 Class A GPCRs (SF-Out) & ZS ProtT5-XL & 96.4\% (53/55) [87.7, 99.0] & 50.9\% (28/55) & 100.0\% & 100.0\% \\
+55 Class A GPCRs (SF-Out) & 3D Struct Env RF & 96.4\% (53/55) [87.7, 99.0] & 76.4\% (42/55) & 100.0\% & 100.0\% \\
+55 Class A GPCRs (SF-Out) & CHASER FT ESM-2 8M & 96.4\% (53/55) [87.7, 99.0] & 78.2\% (43/55) & 100.0\% & 100.0\% \\
+55 Class A GPCRs (SF-Out) & CHASER FT ESM-2 150M & 94.5\% (52/55) [85.1, 98.1] & 80.0\% (44/55) & 100.0\% & 100.0\% \\
+55 Class A GPCRs (SF-Out) & CHASER FT ESM-2 650M & 96.4\% (53/55) [87.7, 99.0] & 83.6\% (46/55) & 100.0\% & 100.0\% \\
+55 Class A GPCRs (SF-Out) & CHASER FT ESMC-6B & 94.5\% (52/55) [85.1, 98.1] & 90.9\% (50/55) & 100.0\% & 100.0\% \\
+55 Class A GPCRs (SF-Out) & CHASER FT ProtT5-XL & 100.0\% (55/55) [93.5, 100.0] & 94.5\% (52/55) & 100.0\% & 100.0\% \\
+55 Class A GPCRs (SF-Out) & CHASER FT Ankh-Large & 100.0\% (55/55) [93.5, 100.0] & 90.9\% (50/55) & 100.0\% & 100.0\% \\
+\midrule
+19 Non-GPCR PDBs (GPCR-OOD) & CRAC / CARC & 10.5\% (2/19) [2.9, 31.4] & 10.5\% & 15.8\% & 15.8\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & KD\_TM19 & 0.0\% (0/19) [0.0, 16.8] & 0.0\% & 21.1\% & 42.1\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & fpocket (3D apo cavity) & 15.8\% (3/19) [5.5, 37.6] & 15.8\% & 26.3\% & 31.6\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & CHASER ESM-2 8M (OOD) & 26.3\% (5/19) [11.8, 48.8] & 26.3\% & 47.4\% & 68.4\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & CHASER ESM-2 150M MLP (OOD) & 31.6\% (6/19) [15.4, 54.0] & 31.6\% & 52.6\% & 57.9\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & CHASER ESM-2 150M FT (OOD) & 15.8\% (3/19) [5.5, 37.6] & 15.8\% & 26.3\% & 47.4\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & CHASER ESM-2 650M (OOD) & 10.5\% (2/19) [2.9, 31.4] & 10.5\% & 31.6\% & 57.9\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & CHASER ProtT5-XL (OOD) & 15.8\% (3/19) [5.5, 37.6] & 15.8\% & 26.3\% & 31.6\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & CHASER Ankh-Large (OOD) & 15.8\% (3/19) [5.5, 37.6] & 15.8\% & 47.4\% & 57.9\% \\
+19 Non-GPCR PDBs (GPCR-OOD) & CHASER ESMC-6B (OOD) & 26.3\% (5/19) [11.8, 48.8] & 26.3\% & 42.1\% & 73.7\% \\
+\bottomrule\end{tabular}}
+\end{table}
