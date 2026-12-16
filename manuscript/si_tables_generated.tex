@@ -338,3 +338,34 @@ Benchmark & Method & Top-1 $\le 5.0\,\text{\AA}$ [95\% CI] & Top-1 Exact & Top-3
 19 Non-GPCR PDBs (GPCR-OOD) & CHASER ESMC-6B (OOD) & 26.3\% (5/19) [11.8, 48.8] & 26.3\% & 42.1\% & 73.7\% \\
 \bottomrule\end{tabular}}
 \end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Direct head-to-head evaluation of \textbf{CholBindNet} (750 official PyTorch/PyG weights across 5 experiments $\times$ 50 bins; implementation verified to $\max|\Delta|\le 10^{-6}$ on \texttt{6AWO}, \texttt{7RM5}, \texttt{7SK3}) across published Figure~8 comparators, known crystal-CLR $5.0\,\text{\AA}$ pocket classification on NG-19 ($18/19$ structures absent from CholBindNet \texttt{TestEvaluationFiles}), and blind \texttt{fpocket} cavity reranking.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Regime / Dataset & Model / Pipeline & Positivity / Top-1 ($\ge 0.5$ or $\le 5\,\text{\AA}$) & Top-3 / Top-5 or Mean Score & Decoy FP ($\ge 0.5$) & Pocket AUROC / Note \\
+\midrule
+CBN Fig.~8 ($n=57$ known CLR) & Chol-GNN & 95.1\% $\pm$ 0.8\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
+CBN Fig.~8 ($n=57$ known CLR) & Chol-3DCNN & 91.2\% $\pm$ 2.1\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
+CBN Fig.~8 ($n=57$ known CLR) & Chol-GCN & 89.1\% $\pm$ 0.8\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
+CBN Fig.~8 ($n=57$ known CLR) & Chol-GAT & 80.0\% $\pm$ 3.2\% & Spy: 100.0\% & -- & Published $5\,\text{\AA}$ Xtal pocket \\
+CBN Fig.~8 ($n=55$, blind) & AlphaFold~3 (min / ctr) & 52.7\% / 10.9\% & -- & -- & Ligand-free co-folding \\
+CBN Fig.~8 ($n=50$, blind) & P2Rank-FT / P2Rank reg. & 40.4\% any / 16.0\% any & Top-3 FT: 3.6\% (reg. 2.0\%) & -- & 3D cavity finder \\
+CBN Fig.~8 ($n=5,23,57$) & LABind / Chai-1 / DiffDock & 20.0\% / 8.7\% ($13.0$\% $\le 10\,\text{\AA}$) / 5.3\% & -- & -- & General docking/ligand \\
+\midrule
+NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GNN (direct) & 70.5\% (68.9\% novel) & Mean 0.657 ($n=134$ all: 69.1\%) & -- & Site-given Xtal CLR \\
+NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GCN (direct) & 75.8\% (77.8\% novel) & Mean 0.682 ($n=134$ all: 74.6\%) & -- & Site-given Xtal CLR \\
+NG-19 known CLR ($n=19$ / $18$ novel) & Chol-GAT (direct) & 68.4\% (66.7\% novel) & Mean 0.645 ($n=134$ all: 69.6\%) & -- & Site-given Xtal CLR \\
+\midrule
+NG-19 blind ($1,801$ pockets) & apo \texttt{fpocket} default & 15.8\% (3/19) & 31.6\% / 47.4\% & -- & Cavity geometry only \\
+NG-19 blind ($1,801$ pockets) & \texttt{fpocket} + Chol-GNN & 15.8\% (3/19) & 26.3\% / 47.4\% (hit $\ge 0.5$: 93.2\%) & 96.2\% & 0.5235 \\
+NG-19 blind ($1,801$ pockets) & \texttt{fpocket} + Chol-GCN & 36.8\% (7/19) & 42.1\% / 52.6\% (hit $\ge 0.5$: 89.6\%) & 86.9\% & 0.6242 \\
+NG-19 blind ($1,801$ pockets) & \texttt{fpocket} + Chol-GAT & 10.5\% (2/19) & 15.8\% / 31.6\% (hit $\ge 0.5$: 88.0\%) & 87.6\% & 0.5129 \\
+GPCR-55 blind ($1,124$ shells) & apo \texttt{fpocket\_atm} default & 89.1\% (49/55) & 100.0\% / 100.0\% & -- & Residue shells (vs 40.0\% vert.) \\
+GPCR-55 blind ($1,124$ shells) & \texttt{fpocket\_atm} + Chol-GNN & 76.4\% (42/55) & 96.4\% / 100.0\% (hit $\ge 0.5$: 96.6\%) & 98.2\% & 0.5351 \\
+GPCR-55 blind ($1,124$ shells) & \texttt{fpocket\_atm} + Chol-GCN & 69.1\% (38/55) & 94.5\% / 100.0\% (hit $\ge 0.5$: 96.4\%) & 88.2\% & 0.6186 \\
+GPCR-55 blind ($1,124$ shells) & \texttt{fpocket\_atm} + Chol-GAT & 49.1\% (27/55) & 87.3\% / 98.2\% (hit $\ge 0.5$: 93.2\%) & 90.0\% & 0.5114 \\
+\bottomrule\end{tabular}}
+\end{table}

@@ -310,6 +310,44 @@ def main():
             lines.append(f"19 Non-GPCR PDBs (GPCR-OOD) & {lbl} & {t1['rate_pct']:.1f}\\% ({t1['hits']}/19) [{t1['ci95_pct'][0]:.1f}, {t1['ci95_pct'][1]:.1f}] & {t1['rate_pct']:.1f}\\% & {t3['rate_pct']:.1f}\\% & {t5['rate_pct']:.1f}\\% \\\\")
         lines.append("\\bottomrule\\end{tabular}}\n\\end{table}\n")
 
+    # Table S10: Direct Head-to-Head Evaluation of CholBindNet (Chol-GNN, Chol-GCN, Chol-GAT)
+    cbn_path = f"{OUT}/rev_cholbindnet_head2head.json"
+    if os.path.exists(cbn_path):
+        cbn = json.load(open(cbn_path))
+        pub = cbn["published_cholbindnet_fig8_csvs"]
+        nat_c = cbn["direct_native_clr_evaluation"]["ng19_closest_clr_per_protein"]
+        nat_a = cbn["direct_native_clr_evaluation"]["ng19_all_crystal_clr_sites"]
+        bl_ng = cbn["direct_blind_fpocket_rerank"]["ng19_blind_fpocket_rerank"]
+        bl_gp = cbn["direct_blind_fpocket_rerank"]["atlas55_blind_fpocket_rerank"]
+        lines.append("\\begin{table}[htbp]")
+        lines.append("\\centering\\scriptsize")
+        lines.append("\\caption{Direct head-to-head evaluation of \\textbf{CholBindNet} (750 official PyTorch/PyG weights across 5 experiments $\\times$ 50 bins; implementation verified to $\\max|\\Delta|\\le 10^{-6}$ on \\texttt{6AWO}, \\texttt{7RM5}, \\texttt{7SK3}) across published Figure~8 comparators, known crystal-CLR $5.0\\,\\text{\\AA}$ pocket classification on NG-19 ($18/19$ structures absent from CholBindNet \\texttt{TestEvaluationFiles}), and blind \\texttt{fpocket} cavity reranking.}")
+        lines.append("\\resizebox{\\textwidth}{!}{%")
+        lines.append("\\begin{tabular}{llcccc}")
+        lines.append("\\toprule")
+        lines.append("Regime / Dataset & Model / Pipeline & Positivity / Top-1 ($\\ge 0.5$ or $\\le 5\\,\\text{\\AA}$) & Top-3 / Top-5 or Mean Score & Decoy FP ($\\ge 0.5$) & Pocket AUROC / Note \\\\")
+        lines.append("\\midrule")
+        for lbl, key in [("Chol-GNN", "Chol_GNN"), ("Chol-3DCNN", "Chol_3DCNN"), ("Chol-GCN", "Chol_GCN"), ("Chol-GAT", "Chol_GAT")]:
+            p = pub[key]
+            lines.append(f"CBN Fig.~8 ($n=57$ known CLR) & {lbl} & {p['thr05_mean_pct']:.1f}\\% $\\pm$ {p['thr05_sd_pct']:.1f}\\% & Spy: {p['spy_pos_mean_pct']:.1f}\\% & -- & Published $5\\,\\text{{\\AA}}$ Xtal pocket \\\\")
+        lines.append(f"CBN Fig.~8 ($n=55$, blind) & AlphaFold~3 (min / ctr) & {pub['AlphaFold3']['best_min_dist_le5A_pct']:.1f}\\% / {pub['AlphaFold3']['best_center_dist_le5A_pct']:.1f}\\% & -- & -- & Ligand-free co-folding \\\\")
+        lines.append(f"CBN Fig.~8 ($n=50$, blind) & P2Rank-FT / P2Rank reg. & {pub['P2Rank']['finetuned_any_pocket_mean_pct']:.1f}\\% any / {pub['P2Rank']['regular_any_pocket_le5A_pct']:.1f}\\% any & Top-3 FT: {pub['P2Rank']['finetuned_top3_mean_pct']:.1f}\\% (reg. {pub['P2Rank']['regular_top3_le5A_pct']:.1f}\\%) & -- & 3D cavity finder \\\\")
+        lines.append(f"CBN Fig.~8 ($n=5,23,57$) & LABind / Chai-1 / DiffDock & {pub['LABind']['paper_reported_singlechain_n5_pct']:.1f}\\% / {pub['Chai_1']['within_5A_pct']:.1f}\\% ($13.0$\\% $\\le 10\\,\\text{{\\AA}}$) / {pub['DiffDock']['paper_reported_n57_pct']:.1f}\\% & -- & -- & General docking/ligand \\\\")
+        lines.append("\\midrule")
+        for arch in ["GNN", "GCN", "GAT"]:
+            nc, na = nat_c[arch], nat_a[arch]
+            lines.append(f"NG-19 known CLR ($n=19$ / $18$ novel) & Chol-{arch} (direct) & {nc['thr05_exp_mean_pct']:.1f}\\% ({nc['strict_nonoverlap']['thr05_exp_mean_pct']:.1f}\\% novel) & Mean {nc['mean_score']:.3f} ($n=134$ all: {na['thr05_exp_mean_pct']:.1f}\\%) & -- & Site-given Xtal CLR \\\\")
+        lines.append("\\midrule")
+        lines.append(f"NG-19 blind ($1,801$ pockets) & apo \\texttt{{fpocket}} default & {bl_ng['methods']['fpocket_default']['top1_5A']['rate_pct']:.1f}\\% (3/19) & 31.6\\% / 47.4\\% & -- & Cavity geometry only \\\\")
+        for arch in ["GNN", "GCN", "GAT"]:
+            m = bl_ng["methods"][f"fpocket_plus_Chol_{arch}"]
+            lines.append(f"NG-19 blind ($1,801$ pockets) & \\texttt{{fpocket}} + Chol-{arch} & {m['top1_5A']['rate_pct']:.1f}\\% ({m['top1_5A']['hits']}/19) & {m['top3_5A']['rate_pct']:.1f}\\% / {m['top5_5A']['rate_pct']:.1f}\\% (hit $\\ge 0.5$: {m['hit_pocket_ge05_pct']:.1f}\\%) & {m['decoy_pocket_fp_ge05_pct']:.1f}\\% & {m['pocket_auroc']:.4f} \\\\")
+        lines.append(f"GPCR-55 blind ($1,124$ shells) & apo \\texttt{{fpocket\\_atm}} default & {bl_gp['methods']['fpocket_default']['top1_5A']['rate_pct']:.1f}\\% (49/55) & 100.0\\% / 100.0\\% & -- & Residue shells (vs 40.0\\% vert.) \\\\")
+        for arch in ["GNN", "GCN", "GAT"]:
+            m = bl_gp["methods"][f"fpocket_plus_Chol_{arch}"]
+            lines.append(f"GPCR-55 blind ($1,124$ shells) & \\texttt{{fpocket\\_atm}} + Chol-{arch} & {m['top1_5A']['rate_pct']:.1f}\\% ({m['top1_5A']['hits']}/55) & {m['top3_5A']['rate_pct']:.1f}\\% / {m['top5_5A']['rate_pct']:.1f}\\% (hit $\\ge 0.5$: {m['hit_pocket_ge05_pct']:.1f}\\%) & {m['decoy_pocket_fp_ge05_pct']:.1f}\\% & {m['pocket_auroc']:.4f} \\\\")
+        lines.append("\\bottomrule\\end{tabular}}\n\\end{table}\n")
+
     with open(f"{MS_DIR}/si_tables_generated.tex", "w") as f:
         f.write("\n".join(lines))
     print("Wrote revised si_tables_generated.tex with", len(lines), "lines.")
