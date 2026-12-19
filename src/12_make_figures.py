@@ -14,8 +14,9 @@ from scipy.stats import spearmanr
 from sklearn.metrics import precision_recall_curve, average_precision_score
 from transformers import AutoTokenizer, EsmModel
 
-OUT_DIR = "/home/sutanu/projects/chol-hotspot-plm/outputs"
-FIG_DIR = "/home/sutanu/projects/chol-hotspot-plm/manuscript/figures"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(BASE_DIR, "outputs")
+FIG_DIR = os.path.join(BASE_DIR, "manuscript", "figures")
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -42,7 +43,7 @@ def save_fig(fig, stem):
 
 
 def make_fig1(b10):
-    """Fig 1: 55 Class A GPCRs (Superfamily-Out CV) & Control #1 LF-TM surface with 10,000-resample CIs."""
+    """Fig 1: 55 Class A GPCR structures (Superfamily-Out CV) & Control #1 LF-TM surface with 10,000-resample CIs."""
     ci = b10["ci95"]
     models = [
         ("CRAC/CARC\n(Motif)", ci["Seq_CRAC_CARC"], "#7f7f7f"),
@@ -52,11 +53,11 @@ def make_fig1(b10):
         ("ESM-2 8M\n(ZS Contrast)", ci["ZS_Contrast_ESM2_8M"], "#17becf"),
         ("ProtT5-XL\n(ZS Contrast)", ci["ZS_Contrast_ProtT5_XL"], "#17becf"),
         ("ESM-2 8M\n(FT Full)", ci["FT_ESM2_8M"], "#1f77b4"),
-        ("ESM-2 150M\n(FT Top-2, 12ep)", ci["FT_ESM2_150M_Top2"], "#1f77b4"),
-        ("ESM-2 650M\n(FT Top-2, 12ep)", ci["FT_ESM2_650M"], "#1f77b4"),
-        ("ESMC-6B\n(FT Top-2, 12ep)", ci["FT_ESMC_6B_12ep"], "#2ca02c"),
-        ("ProtT5-XL\n(FT Top-2, 12ep)", ci["FT_ProtT5_XL"], "#ff7f0e"),
-        ("Ankh-Large\n(FT Top-2, 12ep)", ci["FT_Ankh_Large"], "#d62728"),
+        ("ESM-2 150M\n(FT Top-2)", ci["FT_ESM2_150M_Top2"], "#1f77b4"),
+        ("ESM-2 650M\n(FT Top-2)", ci["FT_ESM2_650M"], "#1f77b4"),
+        ("ESMC-6B\n(FT Top-2)", ci["FT_ESMC_6B_12ep"], "#2ca02c"),
+        ("ProtT5-XL\n(FT Top-2)", ci["FT_ProtT5_XL"], "#ff7f0e"),
+        ("Ankh-Large\n(FT Top-2)", ci["FT_Ankh_Large"], "#d62728"),
     ]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.6))
@@ -79,7 +80,7 @@ def make_fig1(b10):
     ax1.set_xticklabels([m[0] for m in models], rotation=35, ha="right", fontsize=7.2)
     ax1.set_ylim(0, 1.03)
     ax1.set_ylabel("Score")
-    ax1.set_title("A. 55 Class A GPCRs (Superfamily-Out 5-Fold CV)")
+    ax1.set_title("A. 55 Class A GPCR structures (Superfamily-Out 5-Fold CV)")
     ax1.legend(loc="upper left", frameon=True)
 
     lf_aucs = [m[1]["lftm_auc"] for m in models]
@@ -364,7 +365,7 @@ def make_fig5(fig5_data, cbn_data, r2_stats):
     """Fig 5: Structure-level recovery with random nulls, CholBindNet Fig. 8 context, and out-of-design blind stress test."""
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(14.8, 9.4))
 
-    # Panel A: 55 Class A GPCRs (5-Fold Superfamily-Out CV vs. Zero-Shot Nulls & 3D Baselines)
+    # Panel A: 55 Class A GPCR structures (5-Fold Superfamily-Out CV vs. Zero-Shot Nulls & 3D Baselines)
     a55 = fig5_data["atlas_55_superfamily_out"]["methods"]
     gp_null = r2_stats["gpcr55_random_null"]
     specs_a = [

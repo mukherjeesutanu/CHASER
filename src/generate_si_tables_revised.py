@@ -5,7 +5,7 @@ import os
 import re
 import numpy as np
 
-BASE_DIR = "/home/sutanu/projects/chol-hotspot-plm"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{BASE_DIR}/outputs"
 MS_DIR = f"{BASE_DIR}/manuscript"
 
@@ -25,6 +25,7 @@ def get_ranks(scores):
 
 
 def main():
+    os.makedirs(MS_DIR, exist_ok=True)
     atlas = json.load(open(f"{OUT}/atlas_dataset.json"))
     uprot = json.load(open(f"{OUT}/atlas_uniprot_full.json"))
     ng = json.load(open(f"{OUT}/nongpcr_chol_dataset.json"))
@@ -164,7 +165,7 @@ def main():
     # Table S4: 22 CHAMP Outliers on CB1 7FEE
     lines.append("\\begin{table}[htbp]")
     lines.append("\\centering\\scriptsize")
-    lines.append("\\caption{Residue-level comparison of the 22 CHAMP kinetic outliers in human CB1 (\\texttt{7FEE}, $N=290$) with MD max contact duration, crystallographic cholesterol contacts (\\texttt{CLR 1201/1202}), and sequence-only finetuned pLM ranks (out of 290 residues; Top-2 / 12-epoch models).}")
+    lines.append("\\caption{Residue-level comparison of the 22 CHAMP kinetic outliers in human CB1 (\\texttt{7FEE}, $N=290$) with MD max contact duration, crystallographic cholesterol contacts (\\texttt{CLR 1201/1202}), and sequence-only finetuned pLM ranks (out of 290 residues; models adapted in the final two blocks).}")
     lines.append("\\resizebox{\\textwidth}{!}{%")
     lines.append("\\begin{tabular}{rlcrccccc}")
     lines.append("\\toprule")
@@ -217,7 +218,7 @@ def main():
     # Table S7: 10,000-Resample Paired Bootstrap & Holm-Bonferroni Adjusted P-values + 3-Seed Stability
     lines.append("\\begin{table}[htbp]")
     lines.append("\\centering\\scriptsize")
-    lines.append("\\caption{Control \\#2A paired protein-level bootstrap differences ($n=10,000$ resamples; censored raw floor $1/10,001 < 10^{-4}$ and Holm--Bonferroni adjusted $p_{\\mathrm{Holm}}$ across 10 comparisons, censored floor $<0.0010$) and Control \\#2B three-seed training stability (seeds 42, 101, 202).}")
+    lines.append("\\caption{Control \\#2A paired structure-level bootstrap differences ($n=10,000$ resamples; censored raw floor $1/10,001 < 10^{-4}$ and Holm--Bonferroni adjusted $p_{\\mathrm{Holm}}$ across 10 comparisons, censored floor $<0.0010$) and Control \\#2B three-seed training stability (seeds 42, 101, 202).}")
     lines.append("\\resizebox{\\textwidth}{!}{%")
     lines.append("\\begin{tabular}{lcccc}")
     lines.append("\\toprule")

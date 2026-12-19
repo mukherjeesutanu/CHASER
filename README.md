@@ -4,8 +4,12 @@
 
 ---
 
-## Table 1 — 55 Class A GPCRs (Superfamily-Out 5-Fold CV, `<= 39.9%` Cross-Fold Seq ID) + Control #1 (`LF-TM`) & Control #2A (10,000-Resample Protein-Cluster Bootstrap 95% CIs)
-Base positive rate: `7.15%` (`1,120 / 15,669` residues); inside `LF-TM` (`|z - z_mid| <= 16 Å`, `rSASA >= 0.20`): `19.20%` (`734 / 3,823` residues). Zero-shot rows use a single *a priori* uniform scoring function (`ZS_Emb_SterolContrast`), frozen probe rows fix `MLP` *a priori*, and multi-layer finetuned models share an equalized **Top-2-block, 12-epoch** training budget (`10,000`-resample Holm-Bonferroni comparison: `Ankh-Large` vs. `3D_Struct_Env_RF`, `p_Holm < 0.001`).
+## Table 1 — 55 Class A GPCR structures (Superfamily-Out 5-Fold CV, `<= 39.9%` Cross-Fold Seq ID) + Control #1 (`LF-TM`) & Control #2A (10,000-Resample Structure-Cluster Bootstrap 95% CIs)
+Base positive rate: `7.15%` (`1,120 / 15,669` residues); inside `LF-TM` (`|z - z_mid| <= 16 Å`, `rSASA >= 0.20`): `19.20%` (`734 / 3,823` residues). The Atlas scripts configure 14 epochs for Ankh-Large, ProtT5-XL and ESM-2 650M, and 12 for the revised ESM-2 150M and ESMC-6B. These are maximum budgets. The confidence intervals in this table resample structures.
+
+The 55 structures represent 35 accessions. Resampling whole accessions gave a pooled LF-TM average precision gain of 0.0630 [0.0298, 0.0978] for fine-tuned Ankh-Large versus the structural environment forest. WT union labels cover 894 positives among 10,046 mapped positions. On NG-19, GPCR-only ESMC-6B scored 0.7490 ROC-AUC and joint training scored 0.7781.
+
+Release v1.0.0 includes an Ankh-Large frozen probe. Use outputs/preds_ankh_large.npz (ft_oof) for the fine-tuned benchmark. Scores rank candidates and do not estimate binding free energies.
 
 | Method | Regime | ROC-AUC [95% CI] | PR-AUC [95% CI] | LF-TM AUC [95% CI] | LF-TM PR | Top-25 Recall [95% CI] |
 |---|---|---:|---:|---:|---:|---:|
@@ -27,11 +31,11 @@ Base positive rate: `7.15%` (`1,120 / 15,669` residues); inside `LF-TM` (`|z - z
 | `Ankh-Large` (`MLP`) | Frozen probe | 0.8986 [0.889, 0.908] | **0.4586** [0.430, 0.487] | **0.7843** [0.768, 0.800] | **0.4723** | 0.5131 [0.489, 0.538] |
 | `ESMC-6B` (`MLP`) | Frozen probe | 0.8836 [0.872, 0.895] | 0.4148 [0.382, 0.448] | 0.7551 [0.734, 0.776] | 0.4356 | 0.4768 [0.451, 0.505] |
 | `ESM-2 8M` (`Full`) | Finetuned | 0.8873 [0.877, 0.898] | 0.4067 [0.379, 0.438] | 0.7493 [0.728, 0.769] | 0.4233 | 0.4872 [0.461, 0.512] |
-| `ESM-2 150M` (`Top-2, 12ep`) | Finetuned | 0.9052 [0.897, 0.914] | 0.4494 [0.420, 0.483] | 0.7703 [0.752, 0.789] | 0.4656 | 0.5338 [0.509, 0.558] |
-| `ESM-2 650M` (`Top-2, 12ep`) | Finetuned | 0.8958 [0.885, 0.907] | 0.4299 [0.400, 0.467] | 0.7691 [0.746, 0.793] | 0.4500 | 0.5273 [0.496, 0.559] |
-| `ESMC-6B` (`Top-2, 12ep`) | Finetuned | 0.8995 [0.892, 0.907] | 0.4212 [0.393, 0.453] | 0.7746 [0.757, 0.793] | 0.4293 | 0.5163 [0.494, 0.541] |
-| `ProtT5-XL` (`Top-2, 12ep`) | Finetuned | 0.9075 [0.899, 0.916] | 0.4719 [0.435, 0.508] | 0.7902 [0.773, 0.807] | 0.4806 | **0.5503** [0.525, 0.576] |
-| **`Ankh-Large`** (`Top-2, 12ep`) | **Finetuned** | **0.9124** [0.904, 0.920] | **0.4810** [0.448, 0.516] | **0.7949** [0.778, 0.811] | **0.4874** | 0.5468 [0.522, 0.572] |
+| `ESM-2 150M` (`Top-2`) | Finetuned | 0.9052 [0.897, 0.914] | 0.4494 [0.420, 0.483] | 0.7703 [0.752, 0.789] | 0.4656 | 0.5338 [0.509, 0.558] |
+| `ESM-2 650M` (`Top-2`) | Finetuned | 0.8958 [0.885, 0.907] | 0.4299 [0.400, 0.467] | 0.7691 [0.746, 0.793] | 0.4500 | 0.5273 [0.496, 0.559] |
+| `ESMC-6B` (`Top-2`) | Finetuned | 0.8995 [0.892, 0.907] | 0.4212 [0.393, 0.453] | 0.7746 [0.757, 0.793] | 0.4293 | 0.5163 [0.494, 0.541] |
+| `ProtT5-XL` (`Top-2`) | Finetuned | 0.9075 [0.899, 0.916] | 0.4719 [0.435, 0.508] | 0.7902 [0.773, 0.807] | 0.4806 | **0.5503** [0.525, 0.576] |
+| **`Ankh-Large`** (`Top-2`) | **Finetuned** | **0.9124** [0.904, 0.920] | **0.4810** [0.448, 0.516] | **0.7949** [0.778, 0.811] | **0.4874** | 0.5468 [0.522, 0.572] |
 
 *(3-seed stability: `ESM-2 150M` = `0.9045 ± 0.0010` AUC, `0.4468 ± 0.0034` PR; `Ankh-Large` = `0.9108 ± 0.0004` AUC, `0.4711 ± 0.0065` PR. All-probe LogReg/RF/MLP label-permutation controls across all 6 encoders: `0.4597–0.5327`.)*
 
@@ -49,18 +53,18 @@ $\rho_{\mathrm{partial}}$ (4-cov) conditions simultaneously on `rSASA`, `|z - z_
 | `3D Struct RF` (L-Cann) | 0.8680 | 0.3912 | 0.6088 | — | +0.5863 | +0.0799 (0.175) | — |
 | `3D Struct Env RF` (L-Cann) | 0.8550 | 0.3802 | 0.6175 | — | +0.5736 | +0.1085 (0.0651) | — |
 | `FT ESM-2 8M` | 0.8833 | 0.5108 | 0.7075 | 0.8544 | +0.6327 | +0.3451 (1.57e-9) | +0.7143 |
-| `FT ESM-2 150M` (`Top-2, 12ep`) | 0.8865 | 0.5194 | — | *(0.9174 Top-3)* | +0.6706 | +0.3764 (3.41e-11) | +0.7143 |
-| **`FT ESM-2 650M`** (`Top-2, 12ep`) | **0.9182** | 0.4544 | **0.7463** | 0.9094 | +0.6742 | +0.3507 (8.14e-10) | +0.6429 |
-| `FT ProtT5-XL` (`Top-2, 12ep`) | 0.8947 | 0.4943 | 0.6887 | 0.9067 | +0.6886 | +0.4085 (4.33e-13) | +0.7143 |
-| **`FT Ankh-Large`** (`Top-2, 12ep`) | 0.9043 | 0.4903 | 0.7038 | **0.9098** | **+0.7096** | **+0.4666** (4.36e-17) | **+0.8214** |
-| **`FT ESMC-6B`** (`Top-2, 12ep`) | 0.9008 | **0.5405** | *(0.7013 10ep)* | *(0.9013 10ep)* | +0.6770 | +0.3578 (3.46e-10) | +0.6429 |
+| `FT ESM-2 150M` (`Top-2`) | 0.8865 | 0.5194 | — | *(0.9174 Top-3)* | +0.6706 | +0.3764 (3.41e-11) | +0.7143 |
+| **`FT ESM-2 650M`** (`Top-2`) | **0.9182** | 0.4544 | **0.7463** | 0.9094 | +0.6742 | +0.3507 (8.14e-10) | +0.6429 |
+| `FT ProtT5-XL` (`Top-2`) | 0.8947 | 0.4943 | 0.6887 | 0.9067 | +0.6886 | +0.4085 (4.33e-13) | +0.7143 |
+| **`FT Ankh-Large`** (`Top-2`) | 0.9043 | 0.4903 | 0.7038 | **0.9098** | **+0.7096** | **+0.4666** (4.36e-17) | **+0.8214** |
+| **`FT ESMC-6B`** (`Top-2`) | 0.9008 | **0.5405** | *(0.7013 10ep)* | *(0.9013 10ep)* | +0.6770 | +0.3578 (3.46e-10) | +0.6429 |
 
 ---
 
 ## Table 3 — Control #3: 35 Deduplicated WT GPCRs, PDB-Complex-Grouped 23/19 Non-GPCR TM Proteins, and Two-Site SERT (`7LIA`) Case Study
 No SERT winner is bolded because the 17 crystallographic positives collapse to only two physical binding sites (`CHOL1` and `CHOL3`, $n_{\mathrm{sites}} = 2$).
 
-| Finetuned pLM | WT 35 Full (Mapped) | WT 35 PR | NG-23 GPCR-OOD | NG-19 Strict CV | NG-19 PR | SERT GPCR-Only (`C1`/`C3`) | SERT Excl. `dDAT` (`C1`/`C3`) |
+| Finetuned pLM | WT 35 Full (Mapped) | WT 35 PR | NG-23 GPCR-OOD | NG-19 Joint CV | NG-19 PR | SERT GPCR-Only (`C1`/`C3`) | SERT Excl. `dDAT` (`C1`/`C3`) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `ESM-2 8M` | 0.9043 (0.8798) | 0.3891 | 0.6761 | 0.6979 | 0.0896 | 0.7572 (0.826/0.615) | 0.8242 (0.822/0.854) |
 | `ESM-2 150M` | 0.9224 (0.9004) | 0.4585 | 0.7313 | 0.7711 | 0.1138 | 0.6981 (0.739/0.678) | 0.7363 (0.737/0.770) |
@@ -108,11 +112,24 @@ No SERT winner is bolded because the 17 crystallographic positives collapse to o
 
 ---
 
+## Reproduce the receptor analyses
+
+From the repository root, run the following with Python 3.9+ and NumPy (tested on Solaris with NumPy 1.26.4). Both scripts use the five saved inputs in `outputs/`. No model downloads or training are required.
+
+```bash
+python analysis/audit.py
+python analysis/paired.py
+```
+
+- [Accession audit](analysis/audit.txt) checks fold separation and WT mapping. Each metric reports pooled scores, accession count, macro scores, Ankh wins, mean paired difference and 95% limits. The final raw-label check runs only when the original Atlas files are present under `data/atlas/<pdb>/<pdb>_hot_spots.pdb`.
+- [Solaris results](analysis/paired.txt) list input hashes and paired differences for fine-tuned Ankh-Large versus the structural environment forest. Metric columns give ROC-AUC and average precision. Rows of limits are the 2.5th and 97.5th percentiles of 10,000 draws of 35 accessions with replacement (seed 20261219). Each draw retains all structures of each sampled accession. These intervals condition on saved predictions.
+- Precision at five residues averaged **71.4% versus 58.2%** (paired gain 13.1 percentage points, 95% interval 5.1–20.6). Precision is calculated per construct, then averaged within each accession and across accessions. Multiple residues may belong to one site.
+
 ## Reproducibility, Dependencies & License
 - **Dependencies:** `requirements.txt` (`torch`, `transformers`, `esm`, `biopython`, `scikit-learn`, `scipy`, `matplotlib`, `numpy`, `requests`).
 - **License:** MIT (`LICENSE`).
 - **Revision Pipeline Scripts:**
-  - `src/rev_local_suite.py` (35-feat `3D_Struct_Env_RF`, NanoShaper baseline, 4-covariate partial Spearman, `ZS_Emb_SterolContrast` 8M/150M, equalized 150M Top-2/12ep, all-probe permutations)
-  - `src/rev_bootstrap_10k.py` (`10,000`-resample protein-cluster bootstrap + Holm-Bonferroni paired tests)
+  - `src/rev_local_suite.py` (35-feat `3D_Struct_Env_RF`, NanoShaper baseline, 4-covariate partial Spearman, `ZS_Emb_SterolContrast` 8M/150M, revised 150M Top-2/12ep, all-probe permutations)
+  - `src/rev_bootstrap_10k.py` (`10,000`-resample structure-cluster bootstrap + Holm-Bonferroni paired tests)
   - `src/16_cholbindnet_head2head.py` (direct 750-checkpoint CholBindNet head-to-head benchmark)
   - `src/generate_si_tables_revised.py` & `src/12_make_figures.py`
